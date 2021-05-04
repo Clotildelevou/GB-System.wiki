@@ -8,3 +8,6 @@ Un émulateur est un programme informatique permettant à un système **hôte** 
 - Tests logiciels et matériels (émulateurs in-circuit permettant de debugger les logiceils en embarqué en remplaçant le microprocesseur)
 - L'émulation de jeux et consoles et plus particulièrement de la gameboy qui est ici, le sujet de l'article.
 
+## Principes
+Afin d'émuler correctement une machine, il est important de connaitre les caractéristiques et le fonctionnement de la console, ici la Gameboy. Ainsi on retrouve comme composants un processeur (CPU), de la mémoire volatile (RAM), de la mémoire vidéo (VRAM), un processeur graphique (GPU), des entrées et sorties (I/O) et un générateur de son (APU).
+
