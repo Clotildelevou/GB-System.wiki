@@ -37,14 +37,24 @@ void read_memory(uint address)
     return Memory[address];
 }
 
-//CPU cycle
+//Traitement des opcodes
+void do_instruction(uint opcode)
+{
+    switch(opcode)
+    {
+        case():
+            //do things like write_memory();
+    }
+}
+
+//Cycle du CPU
 void execute(void)
 {
     uint program_counter = 0;
     while("Gameboy powered") 
     { 
         uint opcode = read_memory(program_counter); 
-        effectuer_l_operation(opcode); 
+        do_instruction(opcode); 
    }
 }
 ```
