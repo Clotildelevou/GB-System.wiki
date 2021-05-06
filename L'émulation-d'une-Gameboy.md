@@ -10,12 +10,12 @@ Un émulateur est un programme informatique permettant à un système **hôte** 
 Afin d'émuler correctement une machine, il est important de connaitre les caractéristiques et le fonctionnement de la console, ici la Gameboy afin de pouvoir adapter son système de fonctionnement sur une autre machine.
 
 Ainsi on retrouve comme composants principaux : 
-- Un **processeur** (CPU) 8bits et similaire au Z80.
-- De la **mémoire volatile** (RAM) de 8ko capable de stocker des données. Elle s'efface lorsque le programme s'arrête.
-- De la **mémoire vidéo** (VRAM) de 8ko similaire à la RAM, la VRAM stocke les données d'affichage.
-- Un **processeur graphique** (GPU) intégré au CPU, permet d'envoyer à l'écran les données de la VRAM.
-- Des **entrées et sorties** (I/O) sont les moyens d'interaction avec la Gameboy, on y retrouve les boutons, le port infrarouge et le port link.
-- Un **générateur de son** (APU) également intégré au CPU, il peut jouer 4 sons différents à la fois grâce à ses canaux.
+- Un **processeur** (CPU)
+- De la **mémoire volatile** (RAM)
+- De la **mémoire vidéo** (VRAM)
+- Un **processeur graphique** (GPU)
+- Des **entrées et sorties** (I/O)
+- Un **générateur de son** (APU)
 
 Les aspects techniques de chacun des composants seront détaillés plus tard dans l'article. 
 
