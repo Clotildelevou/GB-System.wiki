@@ -9,7 +9,7 @@ Un émulateur est un programme informatique permettant à un système **hôte** 
 # Principes
 Afin d'émuler correctement une machine, il est important de connaitre les caractéristiques et le fonctionnement de la console, ici la Gameboy afin de pouvoir adapter son système de fonctionnement sur une autre machine.
 
-Ainsi on retrouve comme composants : 
+Ainsi on retrouve comme composants principaux : 
 - Un **processeur** (CPU) 8bits et similaire au Z80.
 - De la **mémoire volatile** (RAM) de 8ko capable de stocker des données. Elle s'efface lorsque le programme s'arrête.
 - De la **mémoire vidéo** (VRAM) de 8ko similaire à la RAM, la VRAM stocke les données d'affichage.
