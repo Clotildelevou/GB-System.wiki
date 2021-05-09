@@ -58,5 +58,7 @@ void execute(void)
    }
 }
 ```
-
-[Suite - L'émulation d'une Game Boy](https://github.com/Clotildelevou/gameboy-emulator/wiki/Comment-fonctionne-une-Game-Boy-%3F)
+<p align="center">
+  <a href="https://github.com/Clotildelevou/gameboy-emulator/wiki">Précédent - Sommaire</a> |
+  <a href="https://github.com/Clotildelevou/gameboy-emulator/wiki/Comment-fonctionne-une-Game-Boy-%3F">Suite - L'émulation d'une Game Boy</a> 
+</p>
