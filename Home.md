@@ -235,6 +235,7 @@ typedef struct gameboy
 } gameboy;
 
 ```
+## Initialisation
 
 L'étape suivante sera d'écrire une fonction qui instancie les différents composants ainsi qu'une qui libère la mémoire si vous faites du C.
 
@@ -292,6 +293,7 @@ void free_gameboy(gameboy *gameboy)
     free(gameboy)
 }
 ```
+## Emulation
 
 Enfin on reprend la partie spécifiée plus haut pour l'émulation : 
 ```c
