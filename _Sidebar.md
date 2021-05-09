@@ -1,2 +1,2 @@
-- [L'émulation d'une Gameboy](/gameboy-emulator.wiki/L'émulation-d'une-Gameboy)
-- [Comment fonctionne une Game Boy ?](/gameboy-emulator.wiki/Comment-fonctionne-une-Game-Boy-?)
+- [1) L'émulation d'une Gameboy](/gameboy-emulator.wiki/L'émulation-d'une-Gameboy)
+- [2) Comment fonctionne une Game Boy ?](/gameboy-emulator.wiki/Comment-fonctionne-une-Game-Boy-?)
