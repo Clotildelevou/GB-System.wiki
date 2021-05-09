@@ -10,3 +10,10 @@
         - [Répartition générale de la mémoire](https://github.com/Clotildelevou/gameboy-emulator/wiki#r%C3%A9partition-g%C3%A9n%C3%A9rale-de-la-m%C3%A9moire)
         - [Vidéo RAM](https://github.com/Clotildelevou/gameboy-emulator/wiki#video-ram)
         - [La Stack](https://github.com/Clotildelevou/gameboy-emulator/wiki#stack)
+- [Et le code dans tout ça ?](https://github.com/Clotildelevou/gameboy-emulator/wiki#et-le-code-dans-tout-%C3%A7a-)
+    - [Représentation de la structure](https://github.com/Clotildelevou/gameboy-emulator/wiki#repr%C3%A9sentation-de-la-structure)
+    - [Initialisation](https://github.com/Clotildelevou/gameboy-emulator/wiki#initialisation)
+    - [Emulation](https://github.com/Clotildelevou/gameboy-emulator/wiki#emulation)
+
+- [Conclusion](https://github.com/Clotildelevou/gameboy-emulator/wiki#conclusion)
+- [Sources](https://github.com/Clotildelevou/gameboy-emulator/wiki#sources)
