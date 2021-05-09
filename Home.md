@@ -93,7 +93,7 @@ Ci-dessous un diagramme en bloc de l'architecture de la console afin de se donne
 
 
 ## Le Processeur
-### Intro
+### Bases
 Le processeur de la Game Boy est très similaire au 8080 de Intel. Un CPU possède des registres et un jeu d'instructions lui permettant de réaliser des opérations simples. Chacune de ces opérations est encodée pour la plupart sur 8bits (certaines le sont sur 16 bits) et sont lues une par une par le processeur. Le fonctionnement du CPU est simple : la première étape est de lire l'opération, ensuite il l'exécute et passe à la suivante. Nous pouvons faire correspondre chacune de ces étapes au code fourni au chapitre précédent : 
 ```c
 //Cycle du CPU
