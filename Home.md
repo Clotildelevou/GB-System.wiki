@@ -215,3 +215,5 @@ L'écran LCD de la Game Boy sont en 2D et sont construits grâce aux tiles. Les 
 Le CPU est capable de manipuler la stack. La stack (autrement appelé le tas) est une manière de stocker des données. Cette stack étant de type LIFO (Last In First Out), il y a deux façons d'interagir avec la stack : on peut **empiler** de la data ou la **dépiler**. Lorsqu'on empile une valeur, elle est écrite à l'emplacement pointé par SP et SP est décrémenté. Lorsqu'on dépile une valeur, l'adresse est incrémentée et la valeur est relue. Notez cependant que dépiler n'efface pas la valeur dans la pile. Il est également possible de "remplir" la stack et d'aller écrire dans la mémoire vidéo ! Mais cela est considéré comme des bugs et il est préférable d'éviter ce genre de pratiques.
 
 La stack est utile lors des interruptions. Les interruptions sont des signaux envoyés au CPU afin de suspendre sa tâche (par exemple il y en a un à chque rafraichissement d'écran). Afin de sauvegarder les valeurs des registres, ils sont tous empilés sur la stack le temps du traitement de l'interruption, puis, seront dépilés et restaurés.
+
+# Et le code dans tout ça ?
