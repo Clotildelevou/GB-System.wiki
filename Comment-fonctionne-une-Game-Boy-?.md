@@ -40,7 +40,23 @@ void execute(void)
 Afin de faire le parallèle avec le language assembleur, les **mnémoniques** sont simplement la réprésentation en language humainement compréhensible des **opérations** effectuées par le processeur à chaque **cycle**.
 
 ### Les registres
-Les registres du processeur sont des espaces mémoire utilisées par le processeur lors de l'éxecution des opérations. Ils sont au nombre de 10  au total . On compte 8 registres de 8bits qui sont **A, B, C, D, E, H, L et F** (F étant un registre spécial). Il est également possible de combiner ces registres afin d'obtenir des registres de 16bits. Cependant, seules certaines combinaisons sont possibles : **AF, BC, DE, HL**. Il existe également deux registres de 16bits **SP et PC**. SP est le **stack pointer** et est un pointeur d'adresse. Il pointe sur le le haut de la stack (pile). Lorsqu'un élément est ajouté ou retiré de la pile, le stack pointer est incrémenté ou décrémenté afin de pointer sur la prochaine adresse disponible. PC est le **program counter**, la "tête de lecture" : c'est un pointeur d'adresse sur la prochaine instruction.
+Les registres du processeur sont des espaces mémoire utilisées par le processeur lors de l'éxecution des opérations. Ils sont au nombre de 10  au total . On compte 8 registres de 8bits qui sont **A, B, C, D, E, H, L et F** (F étant un registre spécial). Il est également possible de combiner ces registres afin d'obtenir des registres de 16bits. Cependant, seules certaines combinaisons sont possibles : **AF, BC, DE, HL**.
+
+ 
+Il existe également deux registres de 16bits **SP et PC**. SP est le **stack pointer** et est un pointeur d'adresse. Il pointe sur le le haut de la stack (pile). Lorsqu'un élément est ajouté ou retiré de la pile, le stack pointer est incrémenté ou décrémenté afin de pointer sur la prochaine adresse disponible. PC est le **program counter**, la "tête de lecture" : c'est un pointeur d'adresse sur la prochaine instruction.
+
+Enfin, le registre F (FLAGS) est un registre qui est utilisé pour stocker des informations sur les opérations effectuées. Les 4 bits de poids forts sont utilisés par les flags : 
+- le bit de poids 7 pour le flag Z. Ce bit est à 1 lorsque le résultat de l'opération est égal à 0.
+- le bit de poids 6 pour le flag N. Ce bit prend la valeur du bit de poids le plus fort du résultat. Il correspond au signe de celui ci. 
+- le bit de poids 5 pour le flag H. Ce bit représente la demi retenue et vaut 1 lorsqu'il y a une retenue du bit 3 au bit 4.
+- le bit de poids 4 pour le flag C. Ce bit représente la retenue et vaut 1 lorsqu'il y a un dépassement lors de l'opération (par exemple $FF + $01)
+
+Une représentation du registre F.
+| 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|
+| Z | N | H | C | 0 | 0 | 0 | 0 |
+
+### Les instructions
 
 Reprenons le code et appliquons le à un opcode simple pour comprendre comment les instructions sont traitées. Pour cet exemple, le cas de ADD A, B ayant pour opcode 0x80. ADD A, B ajoute le contenu du registre B dans le registre A et stocke le résultat dans A.
 
