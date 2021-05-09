@@ -6,3 +6,4 @@
         - [Le processeur](https://github.com/Clotildelevou/gameboy-emulator/wiki/Comment-fonctionne-une-Game-Boy-%3F#le-processeur)
             - [Intro](https://github.com/Clotildelevou/gameboy-emulator/wiki/Comment-fonctionne-une-Game-Boy-%3F#intro)
             - [Les registres](https://github.com/Clotildelevou/gameboy-emulator/wiki/Comment-fonctionne-une-Game-Boy-%3F#les-registres)
+            - [Les instructions](https://github.com/Clotildelevou/gameboy-emulator/wiki/Comment-fonctionne-une-Game-Boy-%3F/_edit#les-instructions)
