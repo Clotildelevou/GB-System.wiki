@@ -57,6 +57,16 @@ Une représentation du registre F.
 | Z | N | H | C | 0 | 0 | 0 | 0 |
 
 ### Les instructions
+Les instructions sont la représentation humainement compréhensible des opérations effectuées par le processeur. Celles ci sont encodées sur 8 ou 16 bits et ce chiffre est appelé **opcode**. Ces bits indiquent l'opération que le processeur doit effectuer (chargement de registre, arithmétique, opérations sur les bits, etc). Un opcode peut également contenir des informations concernant les paramètres de l'opération (opérandes), par ex. les registres qui seront utilisés / affectés par l'opération.
+
+Il existe 7 grandes familles d'opcodes utilisées par le processeur de la Game Boy : 
+- Les MISC (minimal instruction set computer) et les instructions de contrôle (NOP, STOP).
+-Les appels et les sauts (JP, RET).
+- Les chargements / stockage / déplacement des valeurs des registres sur 8 bits (LD C, B).
+- Les chargements / stockage / déplacement des valeurs des registres sur 16 bits (LD SP, HL).
+- Les opération arithmétiques, logiques sur 8 bits (ADD A, E).
+- Les opération arithmétiques, logiques sur 16 bits (ADD HL, BC).
+- Les shifts et rotations sur 8 bits (SWAP B).
 
 Reprenons le code et appliquons le à un opcode simple pour comprendre comment les instructions sont traitées. Pour cet exemple, le cas de ADD A, B ayant pour opcode 0x80. ADD A, B ajoute le contenu du registre B dans le registre A et stocke le résultat dans A.
 
