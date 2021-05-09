@@ -236,7 +236,7 @@ typedef struct gameboy
 
 ```
 
-L'étape suivante sera d'écrire une fonction qui instancie les différents composants.
+L'étape suivante sera d'écrire une fonction qui instancie les différents composants ainsi qu'une qui libère la mémoire si vous faites du C.
 
 ```c
 gameboy *init_gameboy(void)
@@ -282,6 +282,14 @@ gameboy *init_gameboy(void)
     gameboy->SP = 0; // set stack pointer
     gameboy->PC = 0; // set program counter
     return gameboy;
+}
+
+void free_gameboy(gameboy *gameboy)
+{
+    free(gameboy->internal_memory);
+    free(gameboy->screen);
+    free(gameboy->key_flags);
+    free(gameboy)
 }
 ```
 
