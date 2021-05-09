@@ -13,6 +13,10 @@
         - [Répartition générale de la mémoire](https://github.com/Clotildelevou/gameboy-emulator/wiki#r%C3%A9partition-g%C3%A9n%C3%A9rale-de-la-m%C3%A9moire)
         - [Vidéo RAM](https://github.com/Clotildelevou/gameboy-emulator/wiki#video-ram)
         - [La Stack](https://github.com/Clotildelevou/gameboy-emulator/wiki#stack)
+- [Et le code dans tout ça ?](https://github.com/Clotildelevou/gameboy-emulator/wiki#et-le-code-dans-tout-%C3%A7a-)
+    - [Représentation de la structure](https://github.com/Clotildelevou/gameboy-emulator/wiki#repr%C3%A9sentation-de-la-structure)
+    - [Initialisation](https://github.com/Clotildelevou/gameboy-emulator/wiki#initialisation)
+    - [Emulation](https://github.com/Clotildelevou/gameboy-emulator/wiki#emulation)
 
 # Intro
 Un émulateur est un programme informatique permettant à un système **hôte** d'imiter un autre système appelé **invitées**. L'émulation est plus souvent logicielle mais peut être aussi éléctronique. L'émulation a un large champ d'application, en voici une liste non-exhaustive : 
