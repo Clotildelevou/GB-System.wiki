@@ -61,7 +61,7 @@ Les instructions sont la représentation humainement compréhensible des opérat
 
 Il existe 7 grandes familles d'opcodes utilisées par le processeur de la Game Boy : 
 - Les MISC (minimal instruction set computer) et les instructions de contrôle (NOP, STOP).
--Les appels et les sauts (JP, RET).
+- Les appels et les sauts (JP, RET).
 - Les chargements / stockage / déplacement des valeurs des registres sur 8 bits (LD C, B).
 - Les chargements / stockage / déplacement des valeurs des registres sur 16 bits (LD SP, HL).
 - Les opération arithmétiques, logiques sur 8 bits (ADD A, E).
@@ -89,4 +89,35 @@ void do_instruction(uint opcode)
 }
 ``` 
 ## La mémoire
+
+### Répartition générale de la mémoire
+
+Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage utilisé par les différents composants. En voici la représentation générale : 
+
+| Usage                     | Start | End  | Description                                     |
+|---------------------------|-------|------|-------------------------------------------------|
+| 16kB ROM bank #0          | 0000  | 4000 | Fourni par la cartouche de jeu (Données en RO)  |
+| 16kB Switchable ROM bank  | 4000  | 8000 | Fourni par la cartouche de jeu (Données en RO)  |
+| 8kB Video RAM             | 8000  | A000 | Mémoire vidéo                                   |
+| 8kB Switchable RAM bank   | A000  | C000 | Fourni dans la cartouche de jeu (Sauvegarde RW) |
+| 8kB Internal RAM          | C000  | E000 | Stack                                           |
+| Echo of 8kB Internal RAM  | E000  | FE00 | Mirroir de la HRAM                              |
+| Sprite Attribution Memory | FE00  | FEA0 |                                                 |
+| Empty space               | FEA0  | FF00 |                                                 |
+| I/O Ports                 | FF00  | FF4C |                                                 |
+| Empty space               | FF4C  | FF80 |                                                 |
+| Internal RAM              | FF80  | FFFF | High RAM (HRAM)                                 |
+| Interrupt Enable Register | FFFF  | FFFf |                                                 |
+Lorsque'un émulateur va démarrer, il va initaliser sa mémoire interne à zéro sur tous les bytes disponibles. Ici, la partie qui nous intéressera sera principalement la stack, la video RAM et I/O ports.
+
+### Video RAM
+Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire, nintendu a prévu un système de briques qui se superposent.
+L'écran LCD de la Game Boy sont en 2D et sont construits grâce aux tiles. Les tiles sont des blocs de 8*8 pixels sont placées côte à côte et peuvent être représentées selon 3 modes de vue : 
+
+- Le background: C'est une surface de 256*256 pixels (soit 32*32 tiles) qui possède la plus basse priorité, elle représentera le fond de l'écran, tout le reste sera affiché par dessus. Puisqu'il est plus grand que la taille de l'écran, il peut est utilisé pour faire des défilements. Le background est infini: les bords sont bouclés. Si on arrive à l'un de ses bords, le bord opposé est affiché. Il n'y a pas de pixels transparents sur le background.
+- La window: Comme le background, c'est également une surface de 256*256 pixels qui peut être scrollée, mais avec une priorité plus haute et pas de bouclage des bords. Il n'y a pas non plus de pixels transparents.
+- Les sprites: Ce sont des objets de 8*8 ou 8*16 pixels (1 ou 2 tiles), qui peuvent être déplacés n'importe où dans l'espace virtuel de 256*256 pixels (donc hors de l'affichage visible). Ils ont la plus haute priorité. Il peut y en avoir maximum 40, et 10 sur la même ligne horizontale (limitation technique). Les pixels ayant la couleur 0 sont transparents.
+
+
+### Stack 
 
