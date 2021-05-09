@@ -344,3 +344,20 @@ void execute(void)
    }
 }
 ```
+
+# Conclusion
+Il reste bien évidemment des parties à implémenter (un affichage et un détecteur d'I/O par exemple), des tests à écrire (n'oubliez pas la TDD !). Cependant, le fonctionnement général d'un émulateur est résumé et les spécification du fonctionnement de la Game Boy est détaillé. Un langage de bas niveau comme l'assembleur ou le C est conseillé pour écrire ce genre d'émulateurs. 
+
+# Sources
+
+[PyBoy](https://github.com/Baekalfen/PyBoy/blob/master/PyBoy.pdf)
+
+[GameBoy Instructions Set](https://www.pastraiser.com/cpu/gameboy/gameboy_opcodes.html)
+
+[Game Boy Programming Manual](https://archive.org/details/GameBoyProgManVer1.1/mode/2up)
+
+[Game Boy Project](http://marc.rawer.de/Gameboy/Docs/GBProject.pdf)
+
+[Game Boy CPU Manual](http://marc.rawer.de/Gameboy/Docs/GBCPUman.pdf)
+
+[Furrtek GBASM](http://furrtek.free.fr/?a=gbasm)
