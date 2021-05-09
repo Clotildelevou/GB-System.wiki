@@ -88,6 +88,18 @@ void do_instruction(uint opcode)
     }
 }
 ``` 
+### Les interruptions
+Le processeur n'a qu'un seul coeur, les interruption de process ont donc été utiles afin d'écrire des jeux avec un code plus efficace et règle de nombreux problèmes liés à l'impossibilité de faire plusieurs threads. Ces interruption ne sont pas obligatoires pour un programmeur de jeu mais sont très utiles. Il n'est pas possible de déclencher plusieurs interruptions à la fois et dans le cas échéant, l'émulateur doit prendre en compte le premier signal uniquement. La Game Boy a 5 types d'intteruptions : 
+
+| Nom    | Cause                            | Appel |
+|--------|----------------------------------|-------|
+| VBLANK | Rafaichissement de l'écran       | 0x40  |
+| LCDC   | Changement de controlleur LCD    | 0x48  |
+| SERIAL | Transfert en serial              | 0x50  |
+| TIMER  | Transfert en Serial              | 0x58  |
+| HiToLo | Utilisateur appuie sur un bouton | 0x60  |
+
+
 ## La mémoire
 
 ### Répartition générale de la mémoire
@@ -120,4 +132,6 @@ L'écran LCD de la Game Boy sont en 2D et sont construits grâce aux tiles. Les 
 
 
 ### Stack 
+Le CPU est capable de manipuler la stack. La stack (autrement appelé le tas) est une manière de stocker des données. Cette stack étant de type LIFO (Last In First Out), il y a deux façons d'interagir avec la stack : on peut **empiler** de la data ou la **dépiler**. Lorsqu'on empile une valeur, elle est écrite à l'emplacement pointé par SP et SP est décrémenté. Lorsqu'on dépile une valeur, l'adresse est incrémentée et la valeur est relue. Notez cependant que dépiler n'efface pas la valeur dans la pile. Il est également possible de "remplir" la stack et d'aller écrire dans la mémoire vidéo ! Mais cela est considéré comme des bugs et il est préférable d'éviter ce genre de pratiques.
 
+La stack est utile lors des interruptions. Les interruptions sont des signaux envoyés au CPU afin de suspendre sa tâche (par exemple il y en a un à chque rafraichissement d'écran). Afin de sauvegarder les valeurs des registres, ils sont tous empilés sur la stack le temps du traitement de l'interruption, puis, seront dépilés et restaurés.
