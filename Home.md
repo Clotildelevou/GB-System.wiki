@@ -217,3 +217,70 @@ Le CPU est capable de manipuler la stack. La stack (autrement appelé le tas) es
 La stack est utile lors des interruptions. Les interruptions sont des signaux envoyés au CPU afin de suspendre sa tâche (par exemple il y en a un à chque rafraichissement d'écran). Afin de sauvegarder les valeurs des registres, ils sont tous empilés sur la stack le temps du traitement de l'interruption, puis, seront dépilés et restaurés.
 
 # Et le code dans tout ça ?
+
+## Représentation de la structure du CPU
+
+En premier lieu il s'agit de définir la structure de la gameboy et de comment elle sera représentée.
+
+```c
+typedef struct gameboy
+{
+    uint8_t V[9]; // 8 bits registers x9
+    uint16_t SP; // Stack pointer (0x000 to 0xFFF)
+    uint16_t PC; // Program counter (0x000 to 0xFFF)
+
+    uint8_t *internal_memory; // 8kB memory
+    uint8_t *screen; // 23040 pixel screen (160*144p)
+    uint8_t *key_flags; // Keypad
+} gameboy;
+
+```
+
+L'étape suivante sera d'écrire une fonction qui instancie les différents composants.
+
+```c
+gameboy *init_gameboy(void)
+{
+    //Chip memory allocation
+    gameboy *gameboy = malloc(sizeof(gameboy)); // init gameboy object
+    if (gameboy == NULL)
+    {
+        fprintf(stderr, "Couldn't init gameboy\n");
+        return NULL;
+    }
+
+    //Memory allocation
+    gameboy->internal_memory = calloc(4096 * sizeof(uint8_t), 1); // init memory
+    if (gameboy->internal_memory == NULL)
+    {
+        fprintf(stderr, "Couldn't init memory\n");
+        return NULL;
+    }
+
+    //Screen allocation
+    gameboy->screen = calloc(23040 * sizeof(uint8_t), 1); // init screen
+    if (gameboy->screen == NULL)
+    {
+        fprintf(stderr, "Couldn't init display\n");
+        return NULL;
+    }
+
+    //Key_flags allocation
+    gameboy->key_flags = calloc(16 * sizeof(uint8_t), 1);
+    if (gameboy->key_flags == NULL)
+    {
+        fprintf(stderr, "Couldn't init key_flags\n");
+        return NULL;
+    }
+
+    //Set registers
+    for (size_t i = 0; i < 9; i++)
+    {
+        gameboy->V[i] = 0;
+    }
+
+    gameboy->SP = 0; // set stack pointer
+    gameboy->PC = 0; // set program counter
+    return gameboy;
+}
+```
