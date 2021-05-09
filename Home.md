@@ -250,7 +250,7 @@ gameboy *init_gameboy(void)
     }
 
     //Memory allocation
-    gameboy->internal_memory = calloc(4096 * sizeof(uint8_t), 1); // init memory
+    gameboy->internal_memory = calloc(8192 * sizeof(uint8_t), 1); // init memory
     if (gameboy->internal_memory == NULL)
     {
         fprintf(stderr, "Couldn't init memory\n");
