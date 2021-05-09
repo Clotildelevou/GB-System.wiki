@@ -14,7 +14,8 @@ Ci-dessous un diagramme en bloc de l'architecture de la console afin de se donne
 
 
 ## Le Processeur
-Le processeur de la Game Boy est très similaire au 8080 de Intel. Un CPU possède des registres et un jeu d'instructions lui permettant de réaliser des opérations simples. Chacune de ces opérations est encodée sur 8bits et sont lues une par une par le processeur. Le fonctionnement du CPU est simple : la première étape est de lire l'opération, ensuite il l'exécute et passe à la suivante. Nous pouvons faire correspondre chacune de ces étapes au code fourni au chapitre précédent : 
+### Intro
+Le processeur de la Game Boy est très similaire au 8080 de Intel. Un CPU possède des registres et un jeu d'instructions lui permettant de réaliser des opérations simples. Chacune de ces opérations est encodée pour la plupart sur 8bits (certaines le sont sur 16 bits) et sont lues une par une par le processeur. Le fonctionnement du CPU est simple : la première étape est de lire l'opération, ensuite il l'exécute et passe à la suivante. Nous pouvons faire correspondre chacune de ces étapes au code fourni au chapitre précédent : 
 ```c
 //Cycle du CPU
 void execute(void)
@@ -35,3 +36,8 @@ void execute(void)
    }
 }
 ```
+
+Afin de faire le parallèle avec le language assembleur, les **mnémoniques** sont simplement la réprésentation en language humainement compréhensible des **opérations** effectuées par le processeur à chaque **cycle**.
+
+### Les registres
+Les registres du processeur sont des espaces mémoire utilisées par le processeur lors de l'éxecution des opérations. Ils sont au nombre de 10  au total . On compte 8 registres de 8bits qui sont **A, B, C, D, E, H, L et F** (F étant un registre spécial). Il est également possible de combiner ces registres afin d'obtenir des registres de 16bits. Cependant, seules certaines combinaisons sont possibles : **AF, BC, DE, HL**. Il existe également deux registres de 16bits **SP et PC**. SP est le **stack pointer** et est un pointeur d'adresse. Il pointe sur le le haut de la stack (pile). Lorsqu'un élément est ajouté ou retiré de la pile, le stack pointer est incrémenté ou décrémenté afin de pointer sur la prochaine adresse disponible. PC est le **program counter**, la "tête de lecture" : c'est un pointeur d'adresse sur la prochaine instruction. 
