@@ -218,7 +218,7 @@ La stack est utile lors des interruptions. Les interruptions sont des signaux en
 
 # Et le code dans tout ça ?
 
-## Représentation de la structure du CPU
+## Représentation de la structure
 
 En premier lieu il s'agit de définir la structure de la gameboy et de comment elle sera représentée.
 
@@ -282,5 +282,57 @@ gameboy *init_gameboy(void)
     gameboy->SP = 0; // set stack pointer
     gameboy->PC = 0; // set program counter
     return gameboy;
+}
+```
+
+Enfin on reprend la partie spécifiée plus haut pour l'émulation : 
+```c
+//Ecriture sur la RAM
+void write_memory(uint address, uint value)
+{
+    Memory[address] = value;
+}
+
+//Lecture sur la RAM
+void read_memory(uint address)
+{
+    return Memory[address];
+}
+
+
+//Traitement des opcodes, ici opcode = 0x80
+void do_instruction(uint opcode)
+{
+    switch(opcode)
+    {
+        . //Autres opcodes
+        .
+        .
+        case 0x80:
+            registre[A] = registre[A] + registre[B];
+            break;
+        .
+        .
+        .
+    }
+}
+
+//Cycle du CPU
+void execute(void)
+{
+    //Initialisation de la "tête de lecture"
+    uint program_counter = 0;
+
+    while("Gameboy powered") 
+    { 
+        //Etape 1 : Lecture de l'opération
+        uint opcode = read_memory(program_counter); 
+
+        //Etape 2 : éxecution de l'opération
+        do_instruction(opcode); 
+
+        //Etape 3 : passage à l'opération suivante
+        program_counter++;
+   }
 }
 ```
