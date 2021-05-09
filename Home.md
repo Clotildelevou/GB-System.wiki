@@ -1,3 +1,6 @@
+# Bienvenue !
+Le but de cet article est d'expliquer les grandes lignes du développement d'émulateur pour Game Boy !
+
 # Sommaire 
 - [1) L'émulation d'une Gameboy](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'%C3%A9mulation-d'une-Gameboy)
     - [Intro](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'%C3%A9mulation-d'une-Gameboy#intro)
