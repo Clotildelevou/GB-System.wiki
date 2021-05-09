@@ -94,11 +94,12 @@ Le processeur n'a qu'un seul coeur, les interruption de process ont donc été u
 | Nom    | Cause                            | Appel |
 |--------|----------------------------------|-------|
 | VBLANK | Rafaichissement de l'écran       | 0x40  |
-| LCDC   | Changement de controlleur LCD    | 0x48  |
+| LCDC   | Changmt mode controlleur LCD     | 0x48  |
 | SERIAL | Transfert en serial              | 0x50  |
 | TIMER  | Transfert en Serial              | 0x58  |
 | HiToLo | Utilisateur appuie sur un bouton | 0x60  |
 
+Le VBLANK est utile pour changer le contenu de la VRAM entre 2 frames. LCDC est utile pour le changement de mode du controlleur LDC. SERIAL est utile pour les échanges en serial entre deux Game Boy. TIMER est utile pour se déclencher à iune intervalle de temps précise. HiToLo permet d'interrompre le process lorsque le joueur appuie sur une touche. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
 
 ## La mémoire
 
@@ -120,6 +121,8 @@ Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage utilis
 | Empty space               | FF4C  | FF80 |                                                 |
 | Internal RAM              | FF80  | FFFF | High RAM (HRAM)                                 |
 | Interrupt Enable Register | FFFF  | FFFf |                                                 |
+
+
 Lorsque'un émulateur va démarrer, il va initaliser sa mémoire interne à zéro sur tous les bytes disponibles. Ici, la partie qui nous intéressera sera principalement la stack, la video RAM et I/O ports.
 
 ### Video RAM
