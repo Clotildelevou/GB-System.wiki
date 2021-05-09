@@ -54,7 +54,8 @@ void execute(void)
     while("Gameboy powered") 
     { 
         uint opcode = read_memory(program_counter); 
-        do_instruction(opcode); 
+        do_instruction(opcode);
+        program_counter++;
    }
 }
 ```
