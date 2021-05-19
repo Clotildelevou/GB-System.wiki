@@ -193,34 +193,62 @@ Ci dessous une timeline représentant le fonctionnement des interruptions :
 ## La mémoire
 
 ### Répartition générale de la mémoire
+Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage précis. En voici la représentation générale : 
 
-Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage utilisé par les différents composants. En voici la représentation générale : 
+| Usage                     | Start   | End    | Description                                     |
+|---------------------------|---------|--------|-------------------------------------------------|
+| 16kB ROM bank #0          | 0x0000  | 0x3FFF | Fourni par la cartouche de jeu                  |
+| 16kB Switchable ROM bank  | 0x4000  | 0x7FFF | Fourni par la cartouche de jeu                  |
+| 8kB Video RAM             | 0x8000  | 0x9FFF | Mémoire vidéo                                   |
+| 8kB Switchable RAM bank   | 0xA000  | 0xBFFF | Fourni dans la cartouche de jeu                 |
+| 8kB Internal Work RAM     | 0xC000  | 0xCFFF | Stack                                           |
+| Echo of 8kB Internal RAM  | 0xE000  | 0xFDFF | Mirroir de la RAM                               |
+| Object Attribute Memory   | 0xFE00  | 0xFE9F | Espace mémoire réservé aux     Sprites          |
+| Empty space               | 0xFEA0  | 0xFEFF |                                                 |
+| I/O Ports                 | 0xFF00  | 0xFF7F | Data I/O                                        |
+| Internal RAM              | 0xFF80  | 0xFFFE | High RAM (HRAM)                                 |
+| Interrupt Enable Register | 0xFFFF  | 0xFFFF |                                                 |
 
-| Usage                     | Start | End  | Description                                     |
-|---------------------------|-------|------|-------------------------------------------------|
-| 16kB ROM bank #0          | 0000  | 4000 | Fourni par la cartouche de jeu (Données en RO)  |
-| 16kB Switchable ROM bank  | 4000  | 8000 | Fourni par la cartouche de jeu (Données en RO)  |
-| 8kB Video RAM             | 8000  | A000 | Mémoire vidéo                                   |
-| 8kB Switchable RAM bank   | A000  | C000 | Fourni dans la cartouche de jeu (Sauvegarde RW) |
-| 8kB Internal RAM          | C000  | E000 | Stack                                           |
-| Echo of 8kB Internal RAM  | E000  | FE00 | Mirroir de la HRAM                              |
-| Sprite Attribution Memory | FE00  | FEA0 |                                                 |
-| Empty space               | FEA0  | FF00 |                                                 |
-| I/O Ports                 | FF00  | FF4C |                                                 |
-| Empty space               | FF4C  | FF80 |                                                 |
-| Internal RAM              | FF80  | FFFF | High RAM (HRAM)                                 |
-| Interrupt Enable Register | FFFF  | FFFf |                                                 |
+Ici, les parties que nous détaillerons seront la video RAM, les ROM et RAM banks la stack, et I/O ports. Voici une explication courte pour le reste :
+
+- Le **Mirroir de la WRAM** est tout simplement un pan de la mémoire identique à la RAM. Pour se faire une idée simple, si on écrit quelque chose à l'adresse $C123, on retrouvera exactement les mêmes valeurs à l'adresse $E123 etc. Il est recommandé de manière générale de ne pas toucher à cette partie de la mémoire.
+
+- L'**Espace réservé aux sprites** sont une forme d'extension de la mémoire vidéo. Nous verrons plus tard en détail ce que sont les sprites.
+
+- La **HRAM** est une mémoire interne au CPU. Elle peut être accédée grâce à des instructions en particuler (LDH). Ces instructions font 2 bytes au lieu de 3 bytes rendant l'accès plus rapide.
+
+- L'**Interrupt Enable Register** est un FLAG de 1 byte (similaire au reistre F). Quand il est set à 1, le système autorise les interruptions. Autrement, celles ci seront ignorées.
 
 
-Lorsque'un émulateur va démarrer, il va initaliser sa mémoire interne à zéro sur tous les bytes disponibles. Ici, la partie qui nous intéressera sera principalement la stack, la video RAM et I/O ports.
+<div style="page-break-after: always;"></div>
+
+
+
 
 ### Video RAM
-Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire, nintendu a prévu un système de briques qui se superposent.
-L'écran LCD de la Game Boy sont en 2D et sont construits grâce aux tiles. Les tiles sont des blocs de 8*8 pixels sont placées côte à côte et peuvent être représentées selon 3 modes de vue : 
 
-- Le background: C'est une surface de 256*256 pixels (soit 32*32 tiles) qui possède la plus basse priorité, elle représentera le fond de l'écran, tout le reste sera affiché par dessus. Puisqu'il est plus grand que la taille de l'écran, il peut est utilisé pour faire des défilements. Le background est infini: les bords sont bouclés. Si on arrive à l'un de ses bords, le bord opposé est affiché. Il n'y a pas de pixels transparents sur le background.
+#### Le système de tiles
+Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire et accélérer le processus, nintendo a prévu un système de **briques**. Le principe est simple : l'affichage de l'écran LCD de la Game Boy est en 2D et est construit grâce aux tiles. Les tiles sont des blocs de 8*8 pixels réprésentées grâce au système de bitmap). Le tiles sont stockées sous forme de **tiles-block** de pièces **uniques** (cf tileset ci-dessous).
+
+
+<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tiles.png" width="150">
+
+Ces tiles sont "assemblées" en ce qu'on appelle une **tilemap** réprésentant l'image désirée (cf tilemap ci-dessous).
+
+<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tilemap.png" width="300">
+
+Ce système de tilemap permet de supprimer les répétions et stocker l'image sous une forme optimisée et donc par extension, réduire l'espace mémoire utilisé (VRAM / Stack) et le temps de chargement (CPU).
+
+#### Le système de layers
+
+L'affichage est géré sous forme de couches appelées **layers**. On en retrouve 3 :
+
+- Le background: C'est une surface de 256*256 pixels (soit 32\*32 tiles) qui possède la plus basse priorité, elle représentera le fond de l'écran, tout le reste sera affiché par dessus. Puisqu'il est plus grand que la taille de l'écran, il peut est utilisé pour faire des défilements. Le background est infini: les bords sont bouclés. Si on arrive à l'un de ses bords, le bord opposé est affiché. Il n'y a pas de pixels transparents sur le background.
+
 - La window: Comme le background, c'est également une surface de 256*256 pixels qui peut être scrollée, mais avec une priorité plus haute et pas de bouclage des bords. Il n'y a pas non plus de pixels transparents.
-- Les sprites: Ce sont des objets de 8*8 ou 8*16 pixels (1 ou 2 tiles), qui peuvent être déplacés n'importe où dans l'espace virtuel de 256*256 pixels (donc hors de l'affichage visible). Ils ont la plus haute priorité. Il peut y en avoir maximum 40, et 10 sur la même ligne horizontale (limitation technique). Les pixels ayant la couleur 0 sont transparents.
+
+- Les sprites: Ce sont des objets de 8\*8 ou 8\*16 pixels (1 ou 2 tiles), qui peuvent être déplacés n'importe où dans l'espace virtuel de 256\*256 pixels (donc hors de l'affichage visible). Ils ont la plus haute priorité. Il peut y en avoir maximum 40, et 10 sur la même ligne horizontale (limitation technique). Les pixels ayant la couleur 0 sont transparents. Leur tilemap est stockée dans L'**Object Attribute Memory**
+
 
 
 ### Stack 
