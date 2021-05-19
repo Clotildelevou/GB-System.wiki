@@ -185,6 +185,11 @@ Le processeur n'a qu'un seul coeur, les interruption de process ont donc été u
 
 Le VBLANK est utile pour changer le contenu de la VRAM entre 2 frames. LCDC est utile pour le changement de mode du controlleur LDC. SERIAL est utile pour les échanges en serial entre deux Game Boy. TIMER est utile pour se déclencher à iune intervalle de temps précise. HiToLo permet d'interrompre le process lorsque le joueur appuie sur une touche. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
 
+Ci dessous une timeline représentant le fonctionnement des interruptions : 
+
+<img src="https://miro.medium.com/max/2316/1*zpUjUWsHzX8OdUNSzxKRZg.png" width="500">
+
+
 ## La mémoire
 
 ### Répartition générale de la mémoire
