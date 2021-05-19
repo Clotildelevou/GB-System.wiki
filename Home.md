@@ -1,22 +1,36 @@
 # Les bases de l'émulation Game Boy
 
 # Sommaire 
-- [Intro](https://github.com/Clotildelevou/gameboy-emulator/wiki#intro)
-- [Principes](https://github.com/Clotildelevou/gameboy-emulator/wiki#principes)
-- [Système de la Game Boy](https://github.com/Clotildelevou/gameboy-emulator/wiki#syst%C3%A8me-de-la-game-boy)
-    - [Le processeur](https://github.com/Clotildelevou/gameboy-emulator/wiki#le-processeur)
-        - [Bases](https://github.com/Clotildelevou/gameboy-emulator/wiki#bases)
-        - [Les registres](https://github.com/Clotildelevou/gameboy-emulator/wiki#les-registres)
-        - [Les instructions](https://github.com/Clotildelevou/gameboy-emulator/wiki#les-instructions)
-        - [Les interruptions](https://github.com/Clotildelevou/gameboy-emulator/wiki#les-interruptions)
-    - [La mémoire](https://github.com/Clotildelevou/gameboy-emulator/wiki#la-m%C3%A9moire)
-        - [Répartition générale de la mémoire](https://github.com/Clotildelevou/gameboy-emulator/wiki#r%C3%A9partition-g%C3%A9n%C3%A9rale-de-la-m%C3%A9moire)
-        - [Vidéo RAM](https://github.com/Clotildelevou/gameboy-emulator/wiki#video-ram)
-        - [La Stack](https://github.com/Clotildelevou/gameboy-emulator/wiki#stack)
-- [Et le code dans tout ça ?](https://github.com/Clotildelevou/gameboy-emulator/wiki#et-le-code-dans-tout-%C3%A7a-)
-    - [Représentation de la structure](https://github.com/Clotildelevou/gameboy-emulator/wiki#repr%C3%A9sentation-de-la-structure)
-    - [Initialisation](https://github.com/Clotildelevou/gameboy-emulator/wiki#initialisation)
-    - [Emulation](https://github.com/Clotildelevou/gameboy-emulator/wiki#emulation)
+- Intro
+- Principes
+- Système de la Game Boy
+    - Le processeur
+        - Bases
+        - Les registres
+        - Les instructions
+        - Les interruptions
+    - La mémoire
+        - Répartition générale de la mémoire
+        - Vidéo RAM
+        	- Le système de tiles
+            - Le système de layers
+        - Memory Bank Controller
+        - La Stack
+- Et le code dans tout ça ?
+    - Représentation de la structure
+    - Initialisation
+    - Emulation
+    
+### Améliorations apportées par la nouvelle version
+Merci à tous pour vos commentaires constructifs ! Suite à cela voilà un petit récap de ce qui a été modifié :
+
+- Les typos / fautes
+- Amélioration de la présentation + ajout de quelques images pour alléger la lecture
+- Partie sur la VRAM détaillée
+- Explications sur la partie "switchable" des ROMS
+- Conclusion revue
+    
+Je suis consciente que cet article est assez long et fourni en détails, j'ai mis en gras les mots clés afin de faciliter la lecture et soulever les points importants ! 
 
 # Intro
 Un émulateur est un programme informatique permettant à un système **hôte** d'imiter un autre système appelé **invitées**. L'émulation est plus souvent logicielle mais peut être aussi éléctronique. L'émulation a un large champ d'application, en voici une liste non-exhaustive : 
@@ -41,6 +55,7 @@ Les aspects techniques de chacun des composants seront détaillés plus tard dan
 
 Le programme éxécuté est un fichier binaire stocké dans une mémoire morte (ROM). Cette **ROM** est physiquement la cartouche de jeu. Cette ROM est en fait une suite d'**opcodes**. Les opcodes sont des "operations code" représentés par plusieurs bits (8 dans le cas de notre console) et correspondent à une opération effectuée par le processeur.
 
+<div style="page-break-after: always;"></div>
 
 Un émulateur doit être modulaire : chaque module doit correspondre à un sous-système de la machine. Une bonne pratique est de séparer les module qui émulent le CPU, la mémoire et les input/output. De manière plus générale, voici la structure de base de notre émulateur : 
 
@@ -79,6 +94,9 @@ void execute(void)
    }
 }
 ```
+
+<div style="page-break-after: always;"></div>
+
 # Système de la Game Boy
  Tout d'abord un rappel sur les caractéristiques techniques de la Game Boy. Cette console portable comporte : 
 
@@ -91,7 +109,10 @@ void execute(void)
 
 Ci-dessous un diagramme en bloc de l'architecture de la console afin de se donner une idée de l'interaction entre les composants.
 
-<img src="http://3.bp.blogspot.com/-mN6lAoIbO10/Ut_UrDUCCMI/AAAAAAAAACg/8Tgh_t452xU/s1600/cpu_block.png" width="500">
+<img src="http://3.bp.blogspot.com/-mN6lAoIbO10/Ut_UrDUCCMI/AAAAAAAAACg/8Tgh_t452xU/s1600/cpu_block.png" width="300">
+
+
+<div style="page-break-after: always;"></div>
 
 
 ## Le Processeur
@@ -122,6 +143,7 @@ void execute(void)
 
 Afin de faire le parallèle avec le language assembleur, les **mnémoniques** sont simplement la réprésentation en language humainement compréhensible des **opérations** effectuées par le processeur à chaque **cycle**. Il existe d'ailleurs un langage assembleur propre à ce processeur. Cependant, ce langage est la propriété de Nintendo ! Il reste cependant facile à trouver sur internet : des communautés de passionnés l'ont percé à jour.
 
+<div style="page-break-after: always;"></div>
 
 ### Les registres
 Les registres du processeur sont des espaces mémoire utilisées par le processeur lors de l'éxecution des opérations. Ils sont au nombre de 10  au total . On compte 8 registres de 8bits qui sont **A, B, C, D, E, H, L et F** (F étant un registre spécial). Il est également possible de combiner ces registres afin d'obtenir des registres de 16bits. Cependant, seules certaines combinaisons sont possibles : **AF, BC, DE, HL**.
@@ -139,6 +161,8 @@ Une représentation du registre F.
 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|---|---|
 | Z | N | H | C | 0 | 0 | 0 | 0 |
+
+<div style="page-break-after: always;"></div>
 
 ### Les instructions
 Les instructions sont la représentation humainement compréhensible des opérations effectuées par le processeur. Celles ci sont encodées sur 8 ou 16 bits et ce chiffre est appelé **opcode**. Ces bits indiquent l'opération que le processeur doit effectuer (chargement de registre, arithmétique, opérations sur les bits, etc). Un opcode peut également contenir des informations concernant les paramètres de l'opération (opérandes), par ex. les registres qui seront utilisés / affectés par l'opération.
@@ -172,6 +196,9 @@ void do_instruction(uint opcode)
     }
 }
 ``` 
+
+<div style="page-break-after: always;"></div>
+
 ### Les interruptions
 Le processeur n'a qu'un seul coeur, les interruption de process ont donc été utiles afin d'écrire des jeux avec un code plus efficace et règle de nombreux problèmes liés à l'impossibilité de faire plusieurs threads. Ces interruption ne sont pas obligatoires pour un programmeur de jeu mais sont très utiles. Il n'est pas possible de déclencher plusieurs interruptions à la fois et dans le cas échéant, l'émulateur doit prendre en compte le premier signal uniquement. La Game Boy a 5 types d'intteruptions : 
 
@@ -187,8 +214,9 @@ Le VBLANK est utile pour changer le contenu de la VRAM entre 2 frames. LCDC est 
 
 Ci dessous une timeline représentant le fonctionnement des interruptions : 
 
-<img src="https://miro.medium.com/max/2316/1*zpUjUWsHzX8OdUNSzxKRZg.png" width="500">
+<img src="https://miro.medium.com/max/2316/1*zpUjUWsHzX8OdUNSzxKRZg.png" width="300">
 
+<div style="page-break-after: always;"></div>
 
 ## La mémoire
 
@@ -231,11 +259,11 @@ Ici, les parties que nous détaillerons seront la video RAM, les ROM et RAM bank
 Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire et accélérer le processus, nintendo a prévu un système de **briques**. Le principe est simple : l'affichage de l'écran LCD de la Game Boy est en 2D et est construit grâce aux tiles. Les tiles sont des blocs de 8*8 pixels réprésentées grâce au système de bitmap). Le tiles sont stockées sous forme de **tiles-block** de pièces **uniques** (cf tileset ci-dessous).
 
 
-<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tiles.png" width="350">
+<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tiles.png" width="150">
 
 Ces tiles sont "assemblées" en ce qu'on appelle une **tilemap** réprésentant l'image désirée (cf tilemap ci-dessous).
 
-<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tilemap.png" width="500">
+<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tilemap.png" width="300">
 
 Ce système de tilemap permet de supprimer les répétions et stocker l'image sous une forme optimisée et donc par extension, réduire l'espace mémoire utilisé (VRAM / Stack) et le temps de chargement (CPU).
 
@@ -249,18 +277,39 @@ L'affichage est géré sous forme de couches appelées **layers**. On en retrouv
 
 - Les sprites: Ce sont des objets de 8\*8 ou 8\*16 pixels (1 ou 2 tiles), qui peuvent être déplacés n'importe où dans l'espace virtuel de 256\*256 pixels (donc hors de l'affichage visible). Ils ont la plus haute priorité. Il peut y en avoir maximum 40, et 10 sur la même ligne horizontale (limitation technique). Les pixels ayant la couleur 0 sont transparents. Leur tilemap est stockée dans L'**Object Attribute Memory**
 
+<div style="page-break-after: always;"></div>
 
+### Memory Bank Controller
+
+Comme expliqué plus haut, le processeur a un bus d'adresse de 16 bits (ce qui est limité dans un espace d'adressage). La console est considiérée comme "entière" lorsque la cartouche de jeu est reliée au système. Nintendo a choisi de faire fonctionner sa mémoire en "fractionnant" en **banques** les ROM afin d'augmenter la quantité de mémoire accessible : l'espace entre 0x4000 et 0x7FFF est une "switchable ROM bank". 
+
+Voici un exemple simple : notre CPU veut lire les données d'un jeu ayant 4 banques disponibles. La première banque sera disponible entre l'adresse 0x0000 et 0x3FFF. Les trois autres banques pourront **interchanger leur place** selon les besoins du jeu. La banque selectionnée sera lisible à l'emplacement "switchable ROM Bank" entre 0x4000 et 0x7FFF. Cette mécanique de switch est gérée par le **Memory Bank Controller** aka MBC.
+
+[![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVERcblpbQmFuayAjMF0gLS0-IEUoQ1BVKVxuQVtCYW5rICMxXSAtLT4gQntNQkN9XG5DW0JhbmsgIzJdIC0tPiBCXG5EW0JhbmsgIzRdIC0tPiBCXG5CIC0tPiBFXG5zdHlsZSBFIGZpbGw6IzVBQzE4RVxuc3R5bGUgQiBmaWxsOiM1QUMxOEVcbnN0eWxlIEEgZmlsbDogI0ZGQzMwMFxuc3R5bGUgQyBmaWxsOiAjRkZDMzAwIFxuc3R5bGUgRCBmaWxsOiAjRkZDMzAwIFxuc3R5bGUgWiBmaWxsOiAjRkZDMzAwIFxuc3R5bGUgQSBzdHJva2U6YmxhY2tcbnN0eWxlIEIgc3Ryb2tlOmJsYWNrXG5zdHlsZSBDIHN0cm9rZTpibGFja1xuc3R5bGUgRCBzdHJva2U6YmxhY2tcbnN0eWxlIEUgc3Ryb2tlOmJsYWNrXG5zdHlsZSBaIHN0cm9rZTpibGFjayIsIm1lcm1haWQiOnsidGhlbWUiOiJkZWZhdWx0In0sInVwZGF0ZUVkaXRvciI6ZmFsc2V9)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggVERcblpbQmFuayAjMF0gLS0-IEUoQ1BVKVxuQVtCYW5rICMxXSAtLT4gQntNQkN9XG5DW0JhbmsgIzJdIC0tPiBCXG5EW0JhbmsgIzRdIC0tPiBCXG5CIC0tPiBFXG5zdHlsZSBFIGZpbGw6IzVBQzE4RVxuc3R5bGUgQiBmaWxsOiM1QUMxOEVcbnN0eWxlIEEgZmlsbDogI0ZGQzMwMFxuc3R5bGUgQyBmaWxsOiAjRkZDMzAwIFxuc3R5bGUgRCBmaWxsOiAjRkZDMzAwIFxuc3R5bGUgWiBmaWxsOiAjRkZDMzAwIFxuc3R5bGUgQSBzdHJva2U6YmxhY2tcbnN0eWxlIEIgc3Ryb2tlOmJsYWNrXG5zdHlsZSBDIHN0cm9rZTpibGFja1xuc3R5bGUgRCBzdHJva2U6YmxhY2tcbnN0eWxlIEUgc3Ryb2tlOmJsYWNrXG5zdHlsZSBaIHN0cm9rZTpibGFjayIsIm1lcm1haWQiOnsidGhlbWUiOiJkZWZhdWx0In0sInVwZGF0ZUVkaXRvciI6ZmFsc2V9)
+
+Le MBC est situé sur la cartouche (et non sur la Game Boy) et il en existe plusieurs types :
+
+- **MBC1** pour les ROM de 2MB max (125 banques) et/ou 32kB de RAM supplémentaire, le premier à avoir existé.
+- **MBC2** pour les ROM de 256Kb (16 banques) et avec 512\*4 bits de RAM. Celui ci n'a pas de RAM externe mais 4 petites RAM intégrées.
+- **MBC3** pour les ROM de 2MB max (125 banques) et 64kB de RAM supplémentaire. Il contient également une petite horloge en temps réel capable de fonctionner même quand la Game Boy est éteinte.
+
+Certaines cartouches ne nécéssitent pas de MBC car le jeu fait moins de 32Kb.
+Dans le contexte de notre émulateur le MBC n'a en théorie besoin que de fonctions pour "lire" la ROM car elles sont des **Read Only Memory**. Pour la RAM, des fonctions permettant l'écriture hors initalisation seront nécessaires.
+
+<div style="page-break-after: always;"></div>
 
 ### Stack 
-Le CPU est capable de manipuler la stack. La stack (autrement appelé le tas) est une manière de stocker des données. Cette stack étant de type LIFO (Last In First Out), il y a deux façons d'interagir avec la stack : on peut **empiler** de la data ou la **dépiler**. Lorsqu'on empile une valeur, elle est écrite à l'emplacement pointé par SP et SP est décrémenté. Lorsqu'on dépile une valeur, l'adresse est incrémentée et la valeur est relue. Notez cependant que dépiler n'efface pas la valeur dans la pile. Il est également possible de "remplir" la stack et d'aller écrire dans la mémoire vidéo ! Mais cela est considéré comme des bugs et il est préférable d'éviter ce genre de pratiques.
+Le CPU est capable de manipuler la stack. La stack (autrement appelé le tas) est unespace d'adressage où stocker des données. Cette stack étant de type LIFO (Last In First Out), il y a deux façons d'interagir avec la stack : on peut **empiler** de la data ou la **dépiler**. Lorsqu'on empile une valeur, elle est écrite à l'emplacement pointé par SP et SP est décrémenté. Lorsqu'on dépile une valeur, l'adresse est incrémentée et la valeur est relue. Notez cependant que dépiler n'efface pas la valeur dans la pile. Il est également possible de "remplir" la stack et d'aller écrire dans la mémoire vidéo ! Mais cela est considéré comme des bugs et il est préférable d'éviter ce genre de pratiques.
 
-La stack est utile lors des interruptions. Les interruptions sont des signaux envoyés au CPU afin de suspendre sa tâche (par exemple il y en a un à chque rafraichissement d'écran). Afin de sauvegarder les valeurs des registres, ils sont tous empilés sur la stack le temps du traitement de l'interruption, puis, seront dépilés et restaurés.
+La stack est utile lors des interruptions. Les interruptions sont des signaux envoyés au CPU afin de suspendre sa tâche (cf plus haut). Afin de sauvegarder les valeurs des registres, ils sont tous empilés sur la stack le temps du traitement de l'interruption, puis, seront dépilés et restaurés.
+
+<div style="page-break-after: always;"></div>
 
 # Et le code dans tout ça ?
 
 ## Représentation de la structure
 
-En premier lieu il s'agit de définir la structure de la gameboy et de comment elle sera représentée.
+En premier lieu il s'agit de définir la structure de la gameboy, des MCB et de comment elles seront représentées.
 
 ```c
 typedef struct gameboy
@@ -268,58 +317,69 @@ typedef struct gameboy
     uint8_t V[9]; // 8 bits registers x9
     uint16_t SP; // Stack pointer (0x000 to 0xFFF)
     uint16_t PC; // Program counter (0x000 to 0xFFF)
-
+    union {
+    	int none;
+        mbc_1 *mbc_1;
+        mbc_2 *mbc_2;
+        mbc_3 *mbc_3;
+    } mbc;
     uint8_t *internal_memory; // 8kB memory
     uint8_t *screen; // 23040 pixel screen (160*144p)
     uint8_t *key_flags; // Keypad
 } gameboy;
 
+typedef struct bank
+{
+    uint8_t memory[4096]; //Données de la bank
+    int index; //index de la bank (utile pour vérifier dans quelle banque on se situe)
+} bank;
+
+typedef struct mcb_1
+{
+    bank rom[125]; //Ensemble des banques switchables de la ROM
+    bank ram[4]; //Ensemble des banques RAM (optionnelles)
+    int any_ram; //Valeur à 1 si il existe une ram sinon 0
+    int current_rom; //indique quelle banque a été récemment utilisée
+    int current_ram; //identique à current_rom mais pour la ram
+} mcb_1;
+//Une structure pour les autres mbc sera similaire ! inutile de l'écrire ici!
 ```
+<div style="page-break-after: always;"></div>
+
 ## Initialisation
 
 L'étape suivante sera d'écrire une fonction qui instancie les différents composants ainsi qu'une qui libère la mémoire si vous faites du C.
-
 ```c
 gameboy *init_gameboy(void)
 {
-    //Chip memory allocation
     gameboy *gameboy = malloc(sizeof(gameboy)); // init gameboy object
     if (gameboy == NULL)
     {
         fprintf(stderr, "Couldn't init gameboy\n");
         return NULL;
     }
-
-    //Memory allocation
     gameboy->internal_memory = calloc(8192 * sizeof(uint8_t), 1); // init memory
     if (gameboy->internal_memory == NULL)
     {
         fprintf(stderr, "Couldn't init memory\n");
         return NULL;
     }
-
-    //Screen allocation
     gameboy->screen = calloc(23040 * sizeof(uint8_t), 1); // init screen
     if (gameboy->screen == NULL)
     {
         fprintf(stderr, "Couldn't init display\n");
         return NULL;
     }
-
-    //Key_flags allocation
-    gameboy->key_flags = calloc(16 * sizeof(uint8_t), 1);
+    gameboy->key_flags = calloc(16 * sizeof(uint8_t), 1); //init key flags
     if (gameboy->key_flags == NULL)
     {
         fprintf(stderr, "Couldn't init key_flags\n");
         return NULL;
     }
-
-    //Set registers
-    for (size_t i = 0; i < 9; i++)
+    for (size_t i = 0; i < 9; i++) //Init registers
     {
         gameboy->V[i] = 0;
     }
-
     gameboy->SP = 0; // set stack pointer
     gameboy->PC = 0; // set program counter
     return gameboy;
@@ -333,36 +393,109 @@ void free_gameboy(gameboy *gameboy)
     free(gameboy)
 }
 ```
+
+```c
+//Initalisation du MCB (exemple avec le MCB1)
+mcb_1 *init_mcb_1(int is_any_ram)
+{
+    mcb_1 *mcb = malloc(sizeof(mcb_1)); // init mcb object
+    if (mcb == NULL)
+    {
+        fprintf(stderr, "Couldn't init mcb_1\n");
+        return NULL;
+    }
+
+    //Bank allocation
+    for (size_t i = 0; i < 125; i++)
+    {
+        mcb->rom[i] = malloc(sizeof(bank));
+    }
+    
+    for (size_t i = 0; i < 4; i++)
+    {
+        mcb->ram[i] = malloc(sizeof(bank));
+    }
+	
+    mcb->any_ram = is_any_ram;
+    mcb->current_rom = 0; // set current rom
+    mcb->current_ram = 0; // set current ram
+    return mcb;
+}
+//On oublie pas les free mais je ne les écrirai pas ici.
+```
+<div style="page-break-after: always;"></div>
+
 ## Emulation
 
-Enfin on reprend la partie spécifiée plus haut pour l'émulation : 
+Enfin, le code nécessaire pour le MBC :
+
 ```c
+//------------------------MBC.C------------------------------------
+//Set le MBC selon ce qui est écrit dans le header de la cartouche
+void set_mbc(gameboy *gameboy)
+{
+	find_which_mbc()
+    gameboy->mbc = init_mbc_X();
+}
+
+//Renvoie la banque utilisé actuellement
+bank get_current_rom_bank(mbc_1 *mbc)
+{
+    return mbc->rom[mbc->current_rom];
+}
+
+//Renvoie la banque spécifiée
+bank get_rom_bank(mbc_1 *mbc, int index)
+{
+    return mbc->rom[index];
+}
+
+//Renvoie l'index de la banque utilisée
+int get_current_rom_bank(mcb1 *mcb)
+{
+    return mcb->current_rom;
+}
+
+//Un ensemble de fonctions simmilaires pour la mbc_RAM sont à ajouter
+
+//Ecrit dans la bank de RAM actuellement utilisée
+void set_current_ram_bank(mbc_1 *mbc, uint16_t address, uint8_t data)
+{
+    mbc->ram[mbc->current_ram]->memory[address] = data;
+}
+
+//Ecrit dans une banque de RAM en particulier
+void get_rom_bank(mbc_1 *mbc, int index, uint16_t address, uint8_t data)
+{
+    mbc->rom[index]->memory[address] = data;
+}
+
+```
+
+<div style="page-break-after: always;"></div>
+Enfin on reprend la partie spécifiée plus haut pour le coeur de l'émulation (la partie CPU) :
+
+```c
+//---------------------GAMEBOY.C---------------------------------
 //Ecriture sur la RAM
-void write_memory(uint address, uint value)
+void write_stack(gameboy *gameboy, uint address, uint value)
 {
-    Memory[address] = value;
+    internal_memory[address] = value;
 }
-
 //Lecture sur la RAM
-void read_memory(uint address)
+void read_stack(gameboy *gameboy, uint address)
 {
-    return Memory[address];
+    return internal_emory[address];
 }
-
-
 //Traitement des opcodes, ici opcode = 0x80
 void do_instruction(uint opcode)
 {
     switch(opcode)
     {
         . //Autres opcodes
-        .
-        .
         case 0x80:
             registre[A] = registre[A] + registre[B];
             break;
-        .
-        .
         .
     }
 }
@@ -388,9 +521,25 @@ void execute(void)
 ```
 
 # Conclusion
-Il reste bien évidemment des parties à implémenter (un affichage et un détecteur d'I/O par exemple), des tests à écrire (n'oubliez pas la TDD !). Cependant, le fonctionnement général d'un émulateur est résumé et les spécification du fonctionnement de la Game Boy est détaillé. Un langage de bas niveau comme l'assembleur ou le C est conseillé pour écrire ce genre d'émulateurs. 
+Il reste bien évidemment des parties à implémenter (un affichage et un détecteur d'I/O par exemple), des tests à écrire (n'oubliez pas la TDD !). Cependant, le fonctionnement général d'un émulateur est résumé et les spécifications du fonctionnement de la Game Boy est détaillé. Un langage de bas niveau comme l'assembleur ou le C est conseillé pour écrire ce genre d'émulateurs. 
+
+Enfin, voilà un petit rappel sur les points abordés :
+
+- Le **CPU** est le chef d'orchestre de la Game Boy. Grâce à son **jeu d'instructions** il sera cabable d'effectuer des actions et faire circuler les données entre chaque composant. Il utilise les **registres** pour éxexcuter ses opérations. Les **interrutions de processus** sont une bonne alternative au multithreading mais ne sont **pas obligatoires**.
+
+- La **mémoire** est séparée en plusieurs **espaces d'adressage** réservés à des utilisations précises.
+
+- La **VRAM** utilise des **tiles** et des **tilemaps** pour stocker les images et réduire **l'espace mémoire** utilisé et réduire les **temps de chargement**.
+
+- Il existe des moyen de d'utiliser plus d'espace mémoire que prévu grâce au système de **banques**
+
+- La **stack** est une **LIFO** utilisée par le CPU pour stocker les données. Elle peut être utile pour les interruptions.
+
+- Des exemples de **code** et réprésentation de structure sont détaillés à la fin de l'article.
 
 # Sources
+
+[PanDocs](https://gbdev.io/pandocs)
 
 [PyBoy](https://github.com/Baekalfen/PyBoy/blob/master/PyBoy.pdf)
 
@@ -401,5 +550,11 @@ Il reste bien évidemment des parties à implémenter (un affichage et un détec
 [Game Boy Project](http://marc.rawer.de/Gameboy/Docs/GBProject.pdf)
 
 [Game Boy CPU Manual](http://marc.rawer.de/Gameboy/Docs/GBCPUman.pdf)
+
+[Game Boy Memory Map](http://blog.alasdairmorrison.com/gameboy-memory-map/)
+
+[ISSOtm's - GB Programming - Display](https://eldred.fr/gb-asm-tutorial/displaying.html)
+
+[Game Boy ROM Bank](https://retrocomputing.stackexchange.com/questions/11732/how-does-the-gameboys-memory-bank-switching-work)
 
 [Furrtek GBASM](http://furrtek.free.fr/?a=gbasm)
