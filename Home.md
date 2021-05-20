@@ -21,6 +21,8 @@
     - Représentation de la structure
     - Initialisation
     - Emulation
+- Conclusion
+- Sources
     
 <div style="page-break-after: always;"></div>
 
@@ -327,14 +329,8 @@ Par exemple, si le joueur appuie sur le bouton B et la flèche du haut, alors no
 |-------|---|---|---|---|---|---|--------|--------|
 | Input | 0 | 1 | 0 | 0 | 1 | 1 | Unused | Unused |
 
-### Le Serial Data Transfer (Link Cable)
 
 <div style="page-break-after: always;"></div>
-
-## L'affichage
-
-### Le LCD Controller
-
 
 # Et le code dans tout ça ?
 
@@ -356,7 +352,7 @@ typedef struct gameboy
     } mbc;
     uint8_t *internal_memory; // 8kB memory
     uint8_t *screen; // 23040 pixel screen (160*144p)
-    uint8_t *key_flags; // Keypad
+    uint8_t *joypad_flags; // Joypad
 } gameboy;
 
 typedef struct bank
@@ -401,7 +397,7 @@ gameboy *init_gameboy(void)
         fprintf(stderr, "Couldn't init display\n");
         return NULL;
     }
-    gameboy->key_flags = calloc(16 * sizeof(uint8_t), 1); //init key flags
+    gameboy->joypad_flags = calloc(16 * sizeof(uint8_t), 1); //init key flags
     if (gameboy->key_flags == NULL)
     {
         fprintf(stderr, "Couldn't init key_flags\n");
@@ -539,6 +535,10 @@ void execute(void)
 
     while("Gameboy powered") 
     { 
+    	if (joypad_pressed) //à détecter avec une lib extérieure comme la SDL
+        {
+        	mettre_a_jour_le_registre();
+        }
         //Etape 1 : Lecture de l'opération
         uint opcode = read_memory(program_counter); 
 
@@ -566,7 +566,11 @@ Enfin, voilà un petit rappel sur les points abordés :
 
 - La **stack** est une **LIFO** utilisée par le CPU pour stocker les données. Elle peut être utile pour les interruptions.
 
+- L'état du **joypad** est stocké dans un registre à l'adresse 0xFF00.
+
 - Des exemples de **code** et réprésentation de structure sont détaillés à la fin de l'article.
+
+<div style="page-break-after: always;"></div>
 
 # Sources
 
