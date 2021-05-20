@@ -16,21 +16,28 @@
             - Le système de layers
         - Memory Bank Controller
         - La Stack
+    - Les registres I/O
 - Et le code dans tout ça ?
     - Représentation de la structure
     - Initialisation
     - Emulation
     
-### Améliorations apportées par la nouvelle version
+<div style="page-break-after: always;"></div>
+
+## Améliorations apportées par la nouvelle version
 Merci à tous pour vos commentaires constructifs ! Suite à cela voilà un petit récap de ce qui a été modifié :
 
-- Les typos / fautes
-- Amélioration de la présentation + ajout de quelques images pour alléger la lecture
+- Les typos / fautes (Au maximum j'espère)
+- Amélioration de la présentation 
+- Ajout de quelques images pour alléger la lecture
 - Partie sur la VRAM détaillée
+- Nouvelle partie sur les ports I/O
 - Explications sur la partie "switchable" des ROMS
 - Conclusion revue
     
 Je suis consciente que cet article est assez long et fourni en détails, j'ai mis en gras les mots clés afin de faciliter la lecture et soulever les points importants ! 
+
+<div style="page-break-after: always;"></div>
 
 # Intro
 Un émulateur est un programme informatique permettant à un système **hôte** d'imiter un autre système appelé **invitées**. L'émulation est plus souvent logicielle mais peut être aussi éléctronique. L'émulation a un large champ d'application, en voici une liste non-exhaustive : 
@@ -119,7 +126,7 @@ Ci-dessous un diagramme en bloc de l'architecture de la console afin de se donne
 ### Bases
 Le processeur de notre gameboy sera la base de notre émulateur. Le processeur est en effet le "chef d'orchestre" : c'est lui qui va lire la liste des **instructions** et qui va interagir avec les autres composants. Notre article va donc tout particulièrement détailler le fonctionnement de celui -ci.
 
-Le processeur de la Game Boy est très similaire au 8080 de Intel. Un CPU possède des registres et un jeu d'instructions lui permettant de réaliser des opérations simples. Chacune de ces opérations est encodée pour la plupart sur 8bits (certaines le sont sur 16 bits) et sont lues une par une par le processeur. Le fonctionnement du CPU est simple : la première étape est de lire l'opération, ensuite il l'exécute et passe à la suivante. Nous pouvons faire correspondre chacune de ces étapes au code fourni au chapitre précédent : 
+Le processeur de la Game Boy est très similaire au 8080 de Intel. Un CPU possède des **registres** et un **jeu d'instructions** lui permettant de réaliser des opérations simples. Chacune de ces opérations est encodée pour la plupart sur 8bits (certaines le sont sur 16 bits) et sont lues une par une par le processeur. Le fonctionnement du CPU est simple : la première étape est de **lire l'opération**, ensuite il l'**exécute** et **passe à la suivante**. Nous pouvons faire correspondre chacune de ces étapes au code fourni au chapitre précédent : 
 ```c
 //Cycle du CPU
 void execute(void)
@@ -146,16 +153,16 @@ Afin de faire le parallèle avec le language assembleur, les **mnémoniques** so
 <div style="page-break-after: always;"></div>
 
 ### Les registres
-Les registres du processeur sont des espaces mémoire utilisées par le processeur lors de l'éxecution des opérations. Ils sont au nombre de 10  au total . On compte 8 registres de 8bits qui sont **A, B, C, D, E, H, L et F** (F étant un registre spécial). Il est également possible de combiner ces registres afin d'obtenir des registres de 16bits. Cependant, seules certaines combinaisons sont possibles : **AF, BC, DE, HL**.
+Les registres du processeur sont des **espaces mémoire** utilisées par le processeur lors de l'éxecution des opérations. Ils sont au nombre de 10  au total . On compte 8 registres de 8bits qui sont **A, B, C, D, E, H, L et F** (F étant un registre spécial). Il est également possible de combiner ces registres afin d'obtenir des registres de 16bits. Cependant, seules certaines combinaisons sont possibles : **AF, BC, DE, HL**.
 
  
-Il existe également deux registres de 16bits **SP et PC**. SP est le **stack pointer** et est un pointeur d'adresse. Il pointe sur le le haut de la stack (pile). Lorsqu'un élément est ajouté ou retiré de la pile, le stack pointer est incrémenté ou décrémenté afin de pointer sur la prochaine adresse disponible. PC est le **program counter**, la "tête de lecture" : c'est un pointeur d'adresse sur la prochaine instruction.
+Il existe également deux registres de 16bits **SP et PC**. SP est le **stack pointer** et est un **pointeur d'adresse** (en gros il stocke une addresse dans sa case mémoire). Il pointe sur le le haut de la stack (pile). Lorsqu'un élément est ajouté ou retiré de la pile, le stack pointer est incrémenté ou décrémenté afin de pointer sur la prochaine adresse disponible. PC est le **program counter**, la **"tête de lecture"** : c'est un pointeur d'adresse sur la **prochaine instruction**.
 
-Enfin, le registre F (FLAGS) est un registre qui est utilisé pour stocker des informations sur les opérations effectuées. Les 4 bits de poids forts sont utilisés par les flags : 
-- le bit de poids 7 pour le flag Z. Ce bit est à 1 lorsque le résultat de l'opération est égal à 0.
-- le bit de poids 6 pour le flag N. Ce bit prend la valeur du bit de poids le plus fort du résultat. Il correspond au signe de celui ci. 
-- le bit de poids 5 pour le flag H. Ce bit représente la demi retenue et vaut 1 lorsqu'il y a une retenue du bit 3 au bit 4.
-- le bit de poids 4 pour le flag C. Ce bit représente la retenue et vaut 1 lorsqu'il y a un dépassement lors de l'opération (par exemple $FF + $01)
+Enfin, le **registre F** (FLAGS) est un registre qui est utilisé pour stocker des informations sur les opérations effectuées. Les 4 bits de poids forts sont utilisés par les flags : 
+- le bit de poids 7 pour le flag Z. Ce bit est à 1 lorsque le résultat de l'opération est **égal à 0**.
+- le bit de poids 6 pour le flag N. Ce bit prend la valeur du bit de poids le plus fort du résultat. Il correspond au **signe** de celui ci. 
+- le bit de poids 5 pour le flag H. Ce bit représente la **demi retenue** et vaut 1 lorsqu'il y a une retenue du bit 3 au bit 4.
+- le bit de poids 4 pour le flag C. Ce bit représente la **retenue** et vaut 1 lorsqu'il y a un dépassement lors de l'opération (par exemple $FF + $01)
 
 Une représentation du registre F.
 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
@@ -165,7 +172,7 @@ Une représentation du registre F.
 <div style="page-break-after: always;"></div>
 
 ### Les instructions
-Les instructions sont la représentation humainement compréhensible des opérations effectuées par le processeur. Celles ci sont encodées sur 8 ou 16 bits et ce chiffre est appelé **opcode**. Ces bits indiquent l'opération que le processeur doit effectuer (chargement de registre, arithmétique, opérations sur les bits, etc). Un opcode peut également contenir des informations concernant les paramètres de l'opération (opérandes), par ex. les registres qui seront utilisés / affectés par l'opération.
+Les instructions sont la représentation humainement compréhensible des opérations effectuées par le processeur. Celles ci sont encodées sur 8 ou 16 bits et ce chiffre est appelé **opcode**. Ces bits indiquent l'**opération** que le processeur doit effectuer (chargement de registre, arithmétique, opérations sur les bits, etc). Un opcode peut également contenir des **informations** concernant les paramètres de l'opération (opérandes), par ex. les registres qui seront utilisés / affectés par l'opération.
 
 Il existe 7 grandes familles d'opcodes utilisées par le processeur de la Game Boy : 
 - Les MISC (minimal instruction set computer) et les instructions de contrôle (NOP, STOP).
@@ -200,7 +207,7 @@ void do_instruction(uint opcode)
 <div style="page-break-after: always;"></div>
 
 ### Les interruptions
-Le processeur n'a qu'un seul coeur, les interruption de process ont donc été utiles afin d'écrire des jeux avec un code plus efficace et règle de nombreux problèmes liés à l'impossibilité de faire plusieurs threads. Ces interruption ne sont pas obligatoires pour un programmeur de jeu mais sont très utiles. Il n'est pas possible de déclencher plusieurs interruptions à la fois et dans le cas échéant, l'émulateur doit prendre en compte le premier signal uniquement. La Game Boy a 5 types d'intteruptions : 
+Le processeur n'a qu'un seul coeur, les **interruptions de process** ont donc été utiles afin d'écrire des jeux avec un code plus efficace et règle de nombreux problèmes liés à l'impossibilité de faire plusieurs **threads**. Ces interruptions ne sont **pas obligatoires** pour un programmeur de jeu mais sont très **utiles**. Il n'est pas possible de déclencher plusieurs interruptions à la fois et dans le cas échéant, l'émulateur doit prendre en compte le **premier signal uniquement**. La Game Boy a 5 types d'intteruptions : 
 
 | Nom    | Cause                            | Appel |
 |--------|----------------------------------|-------|
@@ -210,7 +217,7 @@ Le processeur n'a qu'un seul coeur, les interruption de process ont donc été u
 | TIMER  | Transfert en Serial              | 0x58  |
 | HiToLo | Utilisateur appuie sur un bouton | 0x60  |
 
-Le VBLANK est utile pour changer le contenu de la VRAM entre 2 frames. LCDC est utile pour le changement de mode du controlleur LDC. SERIAL est utile pour les échanges en serial entre deux Game Boy. TIMER est utile pour se déclencher à iune intervalle de temps précise. HiToLo permet d'interrompre le process lorsque le joueur appuie sur une touche. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
+Le VBLANK est utile pour **changer le contenu de la VRAM** entre 2 frames. LCDC est utile pour le changement de mode du **controlleur LDC** (abordé plus tard). SERIAL est utile pour les **échanges en serial** (protocole de communication)  entre deux Game Boy. TIMER est utile pour se **déclencher** à une intervalle de temps précise. HiToLo permet d'interrompre le process lorsque le joueur **appuie sur une touche**. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
 
 Ci dessous une timeline représentant le fonctionnement des interruptions : 
 
@@ -256,12 +263,12 @@ Ici, les parties que nous détaillerons seront la video RAM, les ROM et RAM bank
 ### Video RAM
 
 #### Le système de tiles
-Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire et accélérer le processus, nintendo a prévu un système de **briques**. Le principe est simple : l'affichage de l'écran LCD de la Game Boy est en 2D et est construit grâce aux tiles. Les tiles sont des blocs de 8*8 pixels réprésentées grâce au système de bitmap). Le tiles sont stockées sous forme de **tiles-block** de pièces **uniques** (cf tileset ci-dessous).
+Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire et accélérer le processus, nintendo a prévu un système de **briques**. Le principe est simple : l'affichage de l'écran LCD de la Game Boy est en 2D et est construit grâce aux tiles. Les tiles sont des blocs de 8*8 pixels réprésentées grâce au système de bitmap). Le tiles sont stockées sous forme de **tiles-block** de pièces **uniques** *(cf tilebloc ci-dessous)*.
 
 
 <img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tiles.png" width="150">
 
-Ces tiles sont "assemblées" en ce qu'on appelle une **tilemap** réprésentant l'image désirée (cf tilemap ci-dessous).
+Ces tiles sont "assemblées" en ce qu'on appelle une **tilemap** réprésentant l'image désirée *(cf tilemap ci-dessous)*.
 
 <img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tilemap.png" width="300">
 
@@ -299,11 +306,35 @@ Dans le contexte de notre émulateur le MBC n'a en théorie besoin que de foncti
 <div style="page-break-after: always;"></div>
 
 ### Stack 
-Le CPU est capable de manipuler la stack. La stack (autrement appelé le tas) est unespace d'adressage où stocker des données. Cette stack étant de type LIFO (Last In First Out), il y a deux façons d'interagir avec la stack : on peut **empiler** de la data ou la **dépiler**. Lorsqu'on empile une valeur, elle est écrite à l'emplacement pointé par SP et SP est décrémenté. Lorsqu'on dépile une valeur, l'adresse est incrémentée et la valeur est relue. Notez cependant que dépiler n'efface pas la valeur dans la pile. Il est également possible de "remplir" la stack et d'aller écrire dans la mémoire vidéo ! Mais cela est considéré comme des bugs et il est préférable d'éviter ce genre de pratiques.
+Le CPU est capable de manipuler la stack. La stack (autrement appelé le tas) est unespace d'adressage où stocker des données. Cette stack étant de type LIFO (Last In First Out), il y a deux façons d'interagir avec la stack : on peut **empiler** de la data ou la **dépiler**. Lorsqu'on **empile** une valeur, elle est **écrite à l'emplacement pointé par SP** et SP est **décrémenté**. Lorsqu'on **dépile** une valeur, **l'adresse est incrémentée et la valeur est relue**. Notez cependant que dépiler n'efface pas la valeur dans la pile. Il est également possible de "remplir" la stack et d'aller écrire dans la mémoire vidéo ! Mais cela est considéré comme des bugs et il est préférable d'éviter ce genre de pratiques.
 
-La stack est utile lors des interruptions. Les interruptions sont des signaux envoyés au CPU afin de suspendre sa tâche (cf plus haut). Afin de sauvegarder les valeurs des registres, ils sont tous empilés sur la stack le temps du traitement de l'interruption, puis, seront dépilés et restaurés.
+La stack est utile lors des **interruptions**. Les interruptions sont des signaux envoyés au CPU afin de suspendre sa tâche (cf plus haut). Afin de sauvegarder les valeurs des registres, ils sont tous empilés sur la stack le temps du traitement de l'interruption, puis, seront dépilés et restaurés.
+
+## Les registres I/O
+
+Afin d'avoir quelque part en mémoire des informations sur les interactions avec l'utilisateur, les **registres I/O** sont utilisés (I/O pour input/output). Similaires aux registres classiques vus plus haut, les registres I/O sont simplement **un emplacement de 1 byte ou plus** dans la mémoire. Si leur **contenu vaut 1**, cela signifie que l'entrée ou la sortie correspondante est **utilisée** ! Les registres plus grands sont généralement utilisés pour **stocker** des informations. 
+
+### Le joypad
+L'état des boutons est stocké sur **1 byte (8 bits)** à l'adresse 0xFF00. Les bits 4 et 5 permettent de déterminer si les flèches directionnelles ou les "keys" sont utilisées. 
+
+| Bit   | 0                | 1               | 2           | 3            | 4                | 5           | 6      | 7      |
+|-------|------------------|-----------------|-------------|--------------|------------------|-------------|--------|--------|
+| Input | Right / Bouton A | Left / Bouton B | Up / Select | Down / Start | Select Direction | Select Keys | Unused | Unused |
+
+Par exemple, si le joueur appuie sur le bouton B et la flèche du haut, alors notre bit d'état ressemblera à ça :
+
+| Bit   | 0 | 1 | 2 | 3 | 4 | 5 | 6      | 7      |
+|-------|---|---|---|---|---|---|--------|--------|
+| Input | 0 | 1 | 0 | 0 | 1 | 1 | Unused | Unused |
+
+### Le Serial Data Transfer (Link Cable)
 
 <div style="page-break-after: always;"></div>
+
+## L'affichage
+
+### Le LCD Controller
+
 
 # Et le code dans tout ça ?
 
