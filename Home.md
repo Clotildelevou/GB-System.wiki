@@ -144,8 +144,8 @@ void execute(void)
         //Etape 2 : éxecution de l'opération
         do_instruction(opcode); 
 
-        //Etape 3 : passage à l'opération suivante
-        program_counter++;
+        //passage à l'opération suivante. 
+        // Notez que l'incrémentation du PC (Program Counter) se fait à l'intérieur de do_instruction()
    }
 }
 ```
