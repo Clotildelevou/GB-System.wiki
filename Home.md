@@ -268,11 +268,11 @@ Ici, les parties que nous détaillerons seront la video RAM, les ROM et RAM bank
 Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire et accélérer le processus, nintendo a prévu un système de **briques**. Le principe est simple : l'affichage de l'écran LCD de la Game Boy est en 2D et est construit grâce aux tiles. Les tiles sont des blocs de 8*8 pixels réprésentées grâce au système de bitmap). Le tiles sont stockées sous forme de **tiles-block** de pièces **uniques** *(cf tilebloc ci-dessous)*.
 
 
-<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tiles.png" width="150">
+<img src="https://flozz.github.io/img2gb/_images/tileset.png" width="150">
 
 Ces tiles sont "assemblées" en ce qu'on appelle une **tilemap** réprésentant l'image désirée *(cf tilemap ci-dessous)*.
 
-<img src="https://eldred.fr/gb-asm-tutorial/img/cloud_tilemap.png" width="300">
+<img src="https://flozz.github.io/img2gb/_images/img.png" width="300">
 
 Ce système de tilemap permet de supprimer les répétions et stocker l'image sous une forme optimisée et donc par extension, réduire l'espace mémoire utilisé (VRAM / Stack) et le temps de chargement (CPU).
 
