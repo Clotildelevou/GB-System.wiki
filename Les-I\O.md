@@ -12,3 +12,9 @@ Par exemple, si le joueur appuie sur le bouton B et la flèche du haut, alors no
 | Input | 0 | 1 | 0 | 0 | 1 | 1 | Unused | Unused |
 
 # L'APU
+
+
+[⇦ Le CPU (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
+
+
+[L'affichage (Next) ⇨](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage)
