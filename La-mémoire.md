@@ -3,15 +3,15 @@ Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage préci
 
 | Usage                     | Start   | End    | Description                                     |
 |---------------------------|---------|--------|-------------------------------------------------|
-| 16kB ROM bank #0          | 0x0000  | 0x3FFF | Fourni par la cartouche de jeu                  |
-| 16kB Switchable ROM bank  | 0x4000  | 0x7FFF | Fourni par la cartouche de jeu                  |
+| 16kB ROM bank #0          | 0x0000  | 0x3FFF | Fourni par la cartouche, zone fixe              |
+| 16kB Switchable ROM bank  | 0x4000  | 0x7FFF | Fourni par la cartouche, zone [switchable](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#memory-bank-controller) |
 | 8kB Video RAM             | 0x8000  | 0x9FFF | Mémoire vidéo                                   |
 | 8kB Switchable RAM bank   | 0xA000  | 0xBFFF | Fourni dans la cartouche de jeu                 |
 | 8kB Internal Work RAM     | 0xC000  | 0xCFFF | Stack                                           |
 | Echo of 8kB Internal RAM  | 0xE000  | 0xFDFF | Mirroir de la RAM                               |
 | Object Attribute Memory   | 0xFE00  | 0xFE9F | Espace mémoire réservé aux     Sprites          |
-| Empty space               | 0xFEA0  | 0xFEFF |                                                 |
-| I/O Ports                 | 0xFF00  | 0xFF7F | Data I/O                                        |
+| Empty space               | 0xFEA0  | 0xFEFF | Zone interdite d'utilisation                    |
+| I/O Ports                 | 0xFF00  | 0xFF7F | [Data I/O]()                                    |
 | Internal RAM              | 0xFF80  | 0xFFFE | High RAM (HRAM)                                 |
 | Interrupt Enable Register | 0xFFFF  | 0xFFFF |                                                 |
 
@@ -25,7 +25,7 @@ Ici, les parties que nous détaillerons seront la video RAM, les ROM et RAM bank
 
 - L'**Interrupt Enable Register** est un FLAG de 1 byte (similaire au reistre F). Quand il est set à 1, le système autorise les interruptions. Autrement, celles ci seront ignorées.
 
-# Memory Bank Controller
+## Memory Bank Controller
 
 Comme expliqué plus haut, le processeur a un bus d'adresse de 16 bits (ce qui est limité dans un espace d'adressage). La console est considiérée comme "entière" lorsque la cartouche de jeu est reliée au système. Nintendo a choisi de faire fonctionner sa mémoire en "fractionnant" en **banques** les ROM afin d'augmenter la quantité de mémoire accessible : l'espace entre 0x4000 et 0x7FFF est une "switchable ROM bank". 
 
@@ -41,6 +41,8 @@ Le MBC est situé sur la cartouche (et non sur la Game Boy) et il en existe plus
 
 Certaines cartouches ne nécéssitent pas de MBC car le jeu fait moins de 32Kb.
 Dans le contexte de notre émulateur le MBC n'a en théorie besoin que de fonctions pour "lire" la ROM car elles sont des **Read Only Memory**. Pour la RAM, des fonctions permettant l'écriture hors initalisation seront nécessaires.
+
+## Mémoire I/O
 
 
 [⇦ Le CPU (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
