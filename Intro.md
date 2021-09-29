@@ -11,6 +11,7 @@ Afin d'émuler correctement une machine, il est important de connaitre les **car
 Ainsi on retrouve comme composants principaux : 
 - Un **processeur** (CPU)
 - De la **mémoire volatile** (RAM)
+- **Un écran LCD** (160x144px)
 - De la **mémoire vidéo** (VRAM)
 - Un **processeur graphique** (GPU)
 - Des **entrées et sorties** (I/O)
@@ -19,8 +20,6 @@ Ainsi on retrouve comme composants principaux :
 Les aspects techniques de chacun des composants seront détaillés plus tard dans l'article. 
 
 Le programme éxécuté est un fichier binaire stocké dans une mémoire morte (ROM). Cette **ROM** est physiquement la cartouche de jeu. Cette ROM est en fait une suite d'**opcodes**. Les opcodes sont des "operations code" représentés par plusieurs bits (8 dans le cas de notre console) et correspondent à une opération effectuée par le processeur.
-
-<div style="page-break-after: always;"></div>
 
 Un émulateur doit être **modulaire** : chaque module doit correspondre à un sous-système de la machine. Une bonne pratique est de séparer les module qui émulent le CPU, la mémoire et les input/output. De manière plus générale, voici la structure de base de notre émulateur : 
 
