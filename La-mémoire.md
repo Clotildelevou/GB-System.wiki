@@ -4,26 +4,16 @@ Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage préci
 | Usage                     | Start   | End    | Description                                     |
 |---------------------------|---------|--------|-------------------------------------------------|
 | 16kB ROM bank #0          | 0x0000  | 0x3FFF | Fourni par la cartouche, zone fixe              |
-| 16kB Switchable ROM bank  | 0x4000  | 0x7FFF | Fourni par la cartouche, zone [switchable](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#memory-bank-controller) |
+| 16kB Switchable ROM bank  | 0x4000  | 0x7FFF | Fourni par la cartouche, zone [switchable](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#memory-bank-controller)                                                    |
 | 8kB Video RAM             | 0x8000  | 0x9FFF | Mémoire vidéo                                   |
 | 8kB Switchable RAM bank   | 0xA000  | 0xBFFF | Fourni dans la cartouche de jeu                 |
 | 8kB Internal Work RAM     | 0xC000  | 0xCFFF | Stack                                           |
-| Echo of 8kB Internal RAM  | 0xE000  | 0xFDFF | Mirroir de la RAM                               |
-| Object Attribute Memory   | 0xFE00  | 0xFE9F | Espace mémoire réservé aux     Sprites          |
+| Echo of 8kB Internal RAM  | 0xE000  | 0xFDFF | [Mirroir de la RAM](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire/_edit#mirroir-de-la-ram)                                                                        |
+| Object Attribute Memory   | 0xFE00  | 0xFE9F | [Espace mémoire réservé aux Sprites](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire/_edit#espace-r%C3%A9serv%C3%A9-aux-sprites)                                |
 | Empty space               | 0xFEA0  | 0xFEFF | Zone interdite d'utilisation                    |
-| I/O Ports                 | 0xFF00  | 0xFF7F | [Data I/O]()                                    |
-| Internal RAM              | 0xFF80  | 0xFFFE | High RAM (HRAM)                                 |
-| Interrupt Enable Register | 0xFFFF  | 0xFFFF |                                                 |
-
-Ici, les parties que nous détaillerons seront la video RAM, les ROM et RAM banks la stack, et I/O ports. Voici une explication courte pour le reste :
-
-- Le **Mirroir de la WRAM** est tout simplement un pan de la mémoire identique à la RAM. Pour se faire une idée simple, si on écrit quelque chose à l'adresse $C123, on retrouvera exactement les mêmes valeurs à l'adresse $E123 etc. Il est recommandé de manière générale de ne pas toucher à cette partie de la mémoire.
-
-- L'**Espace réservé aux sprites** sont une forme d'extension de la mémoire vidéo. Nous verrons plus tard en détail ce que sont les sprites.
-
-- La **HRAM** est une mémoire interne au CPU. Elle peut être accédée grâce à des instructions en particuler (LDH). Ces instructions font 2 bytes au lieu de 3 bytes rendant l'accès plus rapide.
-
-- L'**Interrupt Enable Register** est un FLAG de 1 byte (similaire au reistre F). Quand il est set à 1, le système autorise les interruptions. Autrement, celles ci seront ignorées.
+| I/O Ports                 | 0xFF00  | 0xFF7F | [Data I/O](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#m%C3%A9moire-io)                                                                                  |
+| Internal RAM              | 0xFF80  | 0xFFFE | [High RAM](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire/_edit#la-hram)                                                     (HRAM)                                 |
+| Interrupt Enable Register | 0xFFFF  | 0xFFFF | [Interrupt Enable Register](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire/_edit#interrupt-enable-register)                                                    |
 
 ## Memory Bank Controller
 
@@ -44,6 +34,31 @@ Dans le contexte de notre émulateur le MBC n'a en théorie besoin que de foncti
 
 ## Mémoire I/O
 
+| Début | Fin   | Description                         |
+|-------|-------|-------------------------------------|
+| $FF00 | $FF00 | Controller                          |
+| $FF01 | $FF02 | Communication                       |
+| $FF04 | $FF07 | Divider and Timer                   |
+| $FF10 | $FF26 | Sound                               |
+| $FF30 | $FF3F | Waveform RAM                        |
+| $FF40 | $FF4B | LCD                                 |
+| $FF50 | $FF50 | Set to non-zero to disable boot ROM |
+
+## Mirroir de la RAM
+
+Le **Mirroir de la WRAM** est tout simplement un pan de la mémoire identique à la RAM. Pour se faire une idée simple, si on écrit quelque chose à l'adresse $C123, on retrouvera exactement les mêmes valeurs à l'adresse $E123 etc. Il est recommandé de manière générale de ne pas toucher à cette partie de la mémoire (Nintendo l'a déconseillé aux développeurs).
+
+## Espace réservé aux sprites
+
+L'**Espace réservé aux sprites** est utilisé par l'affichage. Les sprites sont un ensemble de pixels (8x8 ou 8x16). Cette zone ne stocke pas à proprement parler les pixels mais plutôt les informations relatives aux sprites en eux même : on y retrouve le numéro de la "tile" utilisée, son x et son y, son orientation sur l'écran mais également les informations sur sa palette de couleurs. 
+
+## Interrupt Enable Register
+
+L'**Interrupt Enable Register** est un FLAG de 1 byte càd 8bits (similaire au reistre F). Ces bits correspondent à des flags qui, lorsqu'ils sont set à 1, signalent au système l'autorisation des interruptions. Autrement, celles-ci seront ignorées.
+
+## La HRAM
+
+La **HRAM** est une mémoire interne au CPU. Elle peut être accédée grâce à des instructions en particuler (LDH par exemple). Ces instructions font 2 bytes au lieu de 3 bytes rendant l'accès légèrement plus rapide. 
 
 [⇦ Le CPU (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
 
