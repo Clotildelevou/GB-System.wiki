@@ -2,21 +2,17 @@ Welcome to the gameboy-emulator wiki!
 
 - [Intro](https://github.com/Clotildelevou/gameboy-emulator/wiki/Intro)
 - [Le CPU](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
-        - Bases
-        - Les registres
-        - Les instructions
-        - Les interruptions
+    - [Bases](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU#bases)
+    - [Les registres](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU#les-registres)
+    - [Les instructions](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU#les-instructions)
+    - [Les interruptions](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU#les-interruptions)
 - [La mémoire](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire)
-        - Répartition générale de la mémoire
-        - Vidéo RAM
-        	- Le système de tiles
-            - Le système de layers
-        - Memory Bank Controller
+    - [Répartition générale de la mémoire](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#r%C3%A9partition-g%C3%A9n%C3%A9rale-de-la-m%C3%A9moire)
+    - [Memory Bank Controller](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#memory-bank-controller)
 - [Les registres I/O](https://github.com/Clotildelevou/gameboy-emulator/wiki/Les-I%5CO)
+    - [Le Joypad](https://github.com/Clotildelevou/gameboy-emulator/wiki/Les-I%5CO#le-joypad)
+    - [L'APU](https://github.com/Clotildelevou/gameboy-emulator/wiki/Les-I%5CO#lapu)
 - [L'affichage](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage)
-- Et le code dans tout ça ?
-    - Représentation de la structure
-    - Initialisation
-    - Emulation
-- Conclusion
+    - [Le système de tiles](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage#le-syst%C3%A8me-de-tiles)
+    - [Le système de layers](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage#le-syst%C3%A8me-de-layers)
 - [Sources](https://github.com/Clotildelevou/gameboy-emulator/wiki/Sources)
