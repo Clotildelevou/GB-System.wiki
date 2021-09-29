@@ -60,4 +60,4 @@ void execute(void)
 }
 ```
 
-<div style="page-break-after: always;"></div>
+[Le CPU (Next) ⇨](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
