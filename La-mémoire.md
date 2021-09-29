@@ -1,4 +1,4 @@
-### Répartition générale de la mémoire
+# Répartition générale de la mémoire
 Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage précis. En voici la représentation générale : 
 
 | Usage                     | Start   | End    | Description                                     |
@@ -25,7 +25,7 @@ Ici, les parties que nous détaillerons seront la video RAM, les ROM et RAM bank
 
 - L'**Interrupt Enable Register** est un FLAG de 1 byte (similaire au reistre F). Quand il est set à 1, le système autorise les interruptions. Autrement, celles ci seront ignorées.
 
-### Memory Bank Controller
+# Memory Bank Controller
 
 Comme expliqué plus haut, le processeur a un bus d'adresse de 16 bits (ce qui est limité dans un espace d'adressage). La console est considiérée comme "entière" lorsque la cartouche de jeu est reliée au système. Nintendo a choisi de faire fonctionner sa mémoire en "fractionnant" en **banques** les ROM afin d'augmenter la quantité de mémoire accessible : l'espace entre 0x4000 et 0x7FFF est une "switchable ROM bank". 
 
