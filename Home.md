@@ -1,24 +1,22 @@
 Welcome to the gameboy-emulator wiki!
 
-- Intro
-- Principes
-- Système de la Game Boy
-    - Le processeur
+- [Intro](https://github.com/Clotildelevou/gameboy-emulator/wiki/Intro)
+- [Le CPU](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
         - Bases
         - Les registres
         - Les instructions
         - Les interruptions
-    - La mémoire
+- [La mémoire](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire)
         - Répartition générale de la mémoire
         - Vidéo RAM
         	- Le système de tiles
             - Le système de layers
         - Memory Bank Controller
-        - La Stack
-    - Les registres I/O
+- [Les registres I/O](https://github.com/Clotildelevou/gameboy-emulator/wiki/Les-I%5CO)
+- [L'affichage](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage)
 - Et le code dans tout ça ?
     - Représentation de la structure
     - Initialisation
     - Emulation
 - Conclusion
-- Sources
+- [Sources](https://github.com/Clotildelevou/gameboy-emulator/wiki/Sources)
