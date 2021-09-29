@@ -1,4 +1,4 @@
-### Bases
+## Bases
 Le processeur de notre gameboy sera la base de notre émulateur. Le processeur est en effet le "chef d'orchestre" : c'est lui qui va lire la liste des **instructions** et qui va interagir avec les autres composants. Notre article va donc tout particulièrement détailler le fonctionnement de celui -ci.
 
 Le processeur de la Game Boy est très similaire au 8080 de Intel. Un CPU possède des **registres** et un **jeu d'instructions** lui permettant de réaliser des opérations simples. Chacune de ces opérations est encodée pour la plupart sur 8bits (certaines le sont sur 16 bits) et sont lues une par une par le processeur. Le fonctionnement du CPU est simple : la première étape est de **lire l'opération**, ensuite il l'**exécute** et **passe à la suivante**. Nous pouvons faire correspondre chacune de ces étapes au code fourni au chapitre précédent : 
@@ -27,7 +27,7 @@ Afin de faire le parallèle avec le language assembleur, les **mnémoniques** so
 
 <div style="page-break-after: always;"></div>
 
-### Les registres
+## Les registres
 Les registres du processeur sont des **espaces mémoire** utilisées par le processeur lors de l'éxecution des opérations. Ils sont au nombre de 10  au total . On compte 8 registres de 8bits qui sont **A, B, C, D, E, H, L et F** (F étant un registre spécial). Il est également possible de combiner ces registres afin d'obtenir des registres de 16bits. Cependant, seules certaines combinaisons sont possibles : **AF, BC, DE, HL**.
 
  
@@ -46,7 +46,7 @@ Une représentation du registre F.
 
 <div style="page-break-after: always;"></div>
 
-### Les instructions
+## Les instructions
 Les instructions sont la représentation humainement compréhensible des opérations effectuées par le processeur. Celles ci sont encodées sur 8 ou 16 bits et ce chiffre est appelé **opcode**. Ces bits indiquent l'**opération** que le processeur doit effectuer (chargement de registre, arithmétique, opérations sur les bits, etc). Un opcode peut également contenir des **informations** concernant les paramètres de l'opération (opérandes), par ex. les registres qui seront utilisés / affectés par l'opération.
 
 Il existe 7 grandes familles d'opcodes utilisées par le processeur de la Game Boy : 
@@ -81,7 +81,7 @@ void do_instruction(uint opcode)
 
 <div style="page-break-after: always;"></div>
 
-### Les interruptions
+## Les interruptions
 Le processeur n'a qu'un seul coeur, les **interruptions de process** ont donc été utiles afin d'écrire des jeux avec un code plus efficace et règle de nombreux problèmes liés à l'impossibilité de faire plusieurs **threads**. Ces interruptions ne sont **pas obligatoires** pour un programmeur de jeu mais sont très **utiles**. Il n'est pas possible de déclencher plusieurs interruptions à la fois et dans le cas échéant, l'émulateur doit prendre en compte le **premier signal uniquement**. La Game Boy a 5 types d'intteruptions : 
 
 | Nom    | Cause                            | Appel |
