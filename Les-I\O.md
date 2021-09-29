@@ -14,7 +14,7 @@ Par exemple, si le joueur appuie sur le bouton B et la flèche du haut, alors no
 # L'APU
 
 
-[⇦ Le CPU (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
+[⇦ Les I/O (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Les-I%5CO)
 
 
 [L'affichage (Next) ⇨](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage)
