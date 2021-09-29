@@ -20,3 +20,10 @@ Welcome to the gameboy-emulator wiki!
     - [Le système de tiles](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage#le-syst%C3%A8me-de-tiles)
     - [Le système de layers](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage#le-syst%C3%A8me-de-layers)
 - [Sources](https://github.com/Clotildelevou/gameboy-emulator/wiki/Sources)
+
+```
+TODO
+- Améliorer section interrupts
+- Compléter la section affichage
+- Compléter section joypad et APU
+```
