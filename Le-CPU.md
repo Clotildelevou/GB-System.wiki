@@ -42,9 +42,24 @@ Enfin, le **registre F** (FLAGS) est un registre qui est utilisé pour stocker d
 Une représentation du registre F.
 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|---|---|
-| Z | N | H | C | 0 | 0 | 0 | 0 |
+| Z | N | H | C | 0 | 0 | 0 | 0 
 
-<div style="page-break-after: always;"></div>
+# Les interruptions
+Le processeur n'a qu'un seul coeur, les **interruptions de process** ont donc été utiles afin d'écrire des jeux avec un code plus efficace et règle de nombreux problèmes liés à l'impossibilité de faire plusieurs **threads**. Ces interruptions ne sont **pas obligatoires** pour un programmeur de jeu mais sont très **utiles**. Il n'est pas possible de déclencher plusieurs interruptions à la fois et dans le cas échéant, l'émulateur doit prendre en compte le **premier signal uniquement**. La Game Boy a 5 types d'interuptions : 
+
+| Nom    | Cause                            | Appel |
+|--------|----------------------------------|-------|
+| VBLANK | Rafaichissement de l'écran       | 0x40  |
+| LCDC   | Changmt mode controlleur LCD     | 0x48  |
+| SERIAL | Transfert en serial              | 0x50  |
+| TIMER  | Transfert en Serial              | 0x58  |
+| HiToLo | Utilisateur appuie sur un bouton | 0x60  |
+
+Le VBLANK est utile pour **changer le contenu de la VRAM** entre 2 frames. LCDC est utile pour le changement de mode du **controlleur LDC** (abordé plus tard). SERIAL est utile pour les **échanges en serial** (protocole de communication)  entre deux Game Boy. TIMER est utile pour se **déclencher** à un intervalle de temps précis. HiToLo permet d'interrompre le process lorsque le joueur **appuie sur une touche**. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
+
+Ci dessous une timeline représentant le fonctionnement des interruptions : 
+
+<img src="https://miro.medium.com/max/2316/1*zpUjUWsHzX8OdUNSzxKRZg.png" width="300">
 
 # Les instructions
 Les instructions sont la représentation humainement compréhensible des opérations effectuées par le processeur. Celles ci sont encodées sur 8 ou 16 bits et ce chiffre est appelé **opcode**. Ces bits indiquent l'**opération** que le processeur doit effectuer (chargement de registre, arithmétique, opérations sur les bits, etc). Un opcode peut également contenir des **informations** concernant les paramètres de l'opération (opérandes), par ex. les registres qui seront utilisés / affectés par l'opération.
@@ -79,24 +94,7 @@ void do_instruction(uint opcode)
 }
 ``` 
 
-<div style="page-break-after: always;"></div>
-
-# Les interruptions
-Le processeur n'a qu'un seul coeur, les **interruptions de process** ont donc été utiles afin d'écrire des jeux avec un code plus efficace et règle de nombreux problèmes liés à l'impossibilité de faire plusieurs **threads**. Ces interruptions ne sont **pas obligatoires** pour un programmeur de jeu mais sont très **utiles**. Il n'est pas possible de déclencher plusieurs interruptions à la fois et dans le cas échéant, l'émulateur doit prendre en compte le **premier signal uniquement**. La Game Boy a 5 types d'intteruptions : 
-
-| Nom    | Cause                            | Appel |
-|--------|----------------------------------|-------|
-| VBLANK | Rafaichissement de l'écran       | 0x40  |
-| LCDC   | Changmt mode controlleur LCD     | 0x48  |
-| SERIAL | Transfert en serial              | 0x50  |
-| TIMER  | Transfert en Serial              | 0x58  |
-| HiToLo | Utilisateur appuie sur un bouton | 0x60  |
-
-Le VBLANK est utile pour **changer le contenu de la VRAM** entre 2 frames. LCDC est utile pour le changement de mode du **controlleur LDC** (abordé plus tard). SERIAL est utile pour les **échanges en serial** (protocole de communication)  entre deux Game Boy. TIMER est utile pour se **déclencher** à un intervalle de temps précis. HiToLo permet d'interrompre le process lorsque le joueur **appuie sur une touche**. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
-
-Ci dessous une timeline représentant le fonctionnement des interruptions : 
-
-<img src="https://miro.medium.com/max/2316/1*zpUjUWsHzX8OdUNSzxKRZg.png" width="300">
+Vous avez [ici](https://meganesulli.com/generate-gb-opcodes/) la liste complète des opcodes existants pour la gameboy.
 
 [⇦ Intro (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Intro)
 
