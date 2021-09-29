@@ -20,4 +20,7 @@ L'affichage est géré sous forme de couches appelées **layers**. On en retrouv
 
 - Les sprites: Ce sont des objets de 8\*8 ou 8\*16 pixels (1 ou 2 tiles), qui peuvent être déplacés n'importe où dans l'espace virtuel de 256\*256 pixels (donc hors de l'affichage visible). Ils ont la plus haute priorité. Il peut y en avoir maximum 40, et 10 sur la même ligne horizontale (limitation technique). Les pixels ayant la couleur 0 sont transparents. Leur tilemap est stockée dans L'**Object Attribute Memory**
 
-<div style="page-break-after: always;"></div>
+[⇦ Les I/O (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Les-I%5CO)
+
+
+[Sources (Next) ⇨](https://github.com/Clotildelevou/gameboy-emulator/wiki/Sources)
