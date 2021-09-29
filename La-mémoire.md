@@ -41,3 +41,9 @@ Le MBC est situé sur la cartouche (et non sur la Game Boy) et il en existe plus
 
 Certaines cartouches ne nécéssitent pas de MBC car le jeu fait moins de 32Kb.
 Dans le contexte de notre émulateur le MBC n'a en théorie besoin que de fonctions pour "lire" la ROM car elles sont des **Read Only Memory**. Pour la RAM, des fonctions permettant l'écriture hors initalisation seront nécessaires.
+
+
+[⇦ Le CPU (Prev)](https://github.com/Clotildelevou/gameboy-emulator/wiki/Le-CPU)
+
+
+[Les I/O (Next) ⇨](https://github.com/Clotildelevou/gameboy-emulator/wiki/Les-I%5CO)
