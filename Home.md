@@ -26,21 +26,6 @@
     
 <div style="page-break-after: always;"></div>
 
-## Améliorations apportées par la nouvelle version
-Merci à tous pour vos commentaires constructifs ! Suite à cela voilà un petit récap de ce qui a été modifié :
-
-- Les typos / fautes (Au maximum j'espère)
-- Amélioration de la présentation 
-- Ajout de quelques images pour alléger la lecture
-- Partie sur la VRAM détaillée
-- Nouvelle partie sur les ports I/O
-- Explications sur la partie "switchable" des ROMS
-- Conclusion revue
-    
-Je suis consciente que cet article est assez long et fourni en détails, j'ai mis en gras les mots clés afin de faciliter la lecture et soulever les points importants ! 
-
-<div style="page-break-after: always;"></div>
-
 # Intro
 Un émulateur est un programme informatique permettant à un système **hôte** d'imiter un autre système appelé **invité**. L'émulation est plus souvent logicielle mais peut être aussi éléctronique. L'émulation a un large champ d'application, en voici une liste non-exhaustive : 
 - Les **émulateurs de terminaux** sont des logiciels permettant d'émuler et utiliser plusieurs terminaux sur un seul moniteur d'ordinateur. [[Wikipédia]](https://fr.wikipedia.org/wiki/%C3%89mulateur_de_terminal). 
