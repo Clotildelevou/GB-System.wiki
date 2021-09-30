@@ -51,8 +51,8 @@ Le processeur n'a qu'un seul coeur, les **interruptions de process** ont donc é
 |--------|----------------------------------|-------|
 | VBLANK | Rafaichissement de l'écran       | 0x40  |
 | STAT   | Changmt mode controlleur LCD     | 0x48  |
-| SERIAL | Transfert en serial              | 0x50  |
-| TIMER  | Transfert en Serial              | 0x58  |
+| TIMER  | Transfert en serial              | 0x50  |
+| SERIAL | Transfert en Serial              | 0x58  |
 | HiToLo | Utilisateur appuie sur un bouton | 0x60  |
 
 ## VBLANK INT 0x40
@@ -61,7 +61,7 @@ Le VBLANK est utile pour **changer le contenu de la VRAM** entre 2 frames. Elle 
 
 ## STAT INT 0x48
 
-L'interruption STAT est utile pour le changement de mode du **controlleur LDC** (abordé plus tard). Elle peut être provoquée par plusieurs sources. Ce sont des bits dans unt registre (STAT line) qui lorsqu'ils sont set à 1 provoquent l'interruption. Chacun des bits de cette STAT line correspond à une source d'interruption : 
+L'interruption STAT est utile pour le changement de mode du **controlleur LDC** (abordé plus tard). Elle peut être provoquée par plusieurs sources. Une partie des bits dans un registre (STAT REGISTER de l'écran LCD), lorsqu'ils sont set à 1, provoquent l'interruption. Les bits de cette STAT register correspondent à une source d'interruption : 
 
 ```
 Bit 6 - LYC=LY STAT Interrupt source         (1=Enable) (Read/Write)
@@ -76,9 +76,19 @@ Bit 1-0 - Mode Flag                          (Mode 0-3, see below) (Read Only)
           0x11: Transferring Data to LCD Controller
 ```
 
-Les deux bits de poids faibles (0-1) correspondent à l'état du controlleur LCD. Le bit 2 est en permanence mis à jour et vérifie si les flags LCY et LY sont égaux.
+Les bits qui nous intéressent ici sont les bits 2 à 6 : chacun d'eux correspond à un mode de l'interruption STAT. Cette interruption est généralement utilisée par les programmeurs pour le contrôle de l'écran LCD et faire des effets vidéo.
 
-SERIAL est utile pour les **échanges en serial** (protocole de communication)  entre deux Game Boy. TIMER est utile pour se **déclencher** à un intervalle de temps précis. HiToLo permet d'interrompre le process lorsque le joueur **appuie sur une touche**. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
+## TIMER INT 0x50
+
+TIMER va se **déclencher** à un intervalle de temps précis : lorsque le compteur de temps TIMA atteint la valeur $FF, le compteur doit se reset et il est nécessaire de lancer une interruption.
+
+## SERIAL INT 0x58
+
+SERIAL est utile pour les **échanges en serial** (protocole de communication)  entre deux Game Boy. C'est un protocole en série classique avec deux signaux entrants et sortants synchronisés sur un signal horloge généré par la Gameboy.
+
+## HiToLo INT 0x60 
+
+HiToLo permet d'interrompre le process lorsque le joueur **appuie sur une touche**. Cela permet d'aider à déterminer quelle touche est pressée par le joueur (Le détail du fonctionnement sera abordé plus tard).
 
 Ci dessous une timeline représentant le fonctionnement des interruptions : 
 
