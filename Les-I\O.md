@@ -11,6 +11,9 @@ Par exemple, si le joueur appuie sur le bouton B et la flèche du haut, alors no
 |-------|---|---|---|---|---|---|--------|--------|
 | Input | 0 | 1 | 0 | 0 | 1 | 1 | Unused | Unused |
 
+Les interrupts vont nous permettre de déterminer quelle touches sont pressées dans le cas où plusieurs touches sont appuyées en même temps.
+La plupart des programmes vont cependant lire l'entrée du joypad plusieurs fois pour permettre à l'input de se stabiliser. Seule la dernière valeur lue sera prise en compte.
+
 # L'APU
 
 
