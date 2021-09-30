@@ -50,12 +50,35 @@ Le processeur n'a qu'un seul coeur, les **interruptions de process** ont donc é
 | Nom    | Cause                            | Appel |
 |--------|----------------------------------|-------|
 | VBLANK | Rafaichissement de l'écran       | 0x40  |
-| LCDC   | Changmt mode controlleur LCD     | 0x48  |
+| STAT   | Changmt mode controlleur LCD     | 0x48  |
 | SERIAL | Transfert en serial              | 0x50  |
 | TIMER  | Transfert en Serial              | 0x58  |
 | HiToLo | Utilisateur appuie sur un bouton | 0x60  |
 
-Le VBLANK est utile pour **changer le contenu de la VRAM** entre 2 frames. LCDC est utile pour le changement de mode du **controlleur LDC** (abordé plus tard). SERIAL est utile pour les **échanges en serial** (protocole de communication)  entre deux Game Boy. TIMER est utile pour se **déclencher** à un intervalle de temps précis. HiToLo permet d'interrompre le process lorsque le joueur **appuie sur une touche**. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
+## VBLANK INT 0x40
+
+Le VBLANK est utile pour **changer le contenu de la VRAM** entre 2 frames. Elle est déclenchée environ 60 fois par seconde. Lors de cette interruption, la VRAM (mémoire dédiée à l'affichage) n'est pas utilisée par le controlleur LCD donc le CPU y a accès.
+
+## STAT INT 0x48
+
+L'interruption STAT est utile pour le changement de mode du **controlleur LDC** (abordé plus tard). Elle peut être provoquée par plusieurs sources. Ce sont des bits dans unt registre (STAT line) qui lorsqu'ils sont set à 1 provoquent l'interruption. Chacun des bits de cette STAT line correspond à une source d'interruption : 
+
+```
+Bit 6 - LYC=LY STAT Interrupt source         (1=Enable) (Read/Write)
+Bit 5 - Mode 2 OAM STAT Interrupt source     (1=Enable) (Read/Write)
+Bit 4 - Mode 1 VBlank STAT Interrupt source  (1=Enable) (Read/Write)
+Bit 3 - Mode 0 HBlank STAT Interrupt source  (1=Enable) (Read/Write)
+Bit 2 - LYC=LY Flag                          (0=Different, 1=Equal) (Read Only)
+Bit 1-0 - Mode Flag                          (Mode 0-3, see below) (Read Only)
+          0x00: HBlank
+          0x01: VBlank
+          0x10: Searching OAM
+          0x11: Transferring Data to LCD Controller
+```
+
+Les deux bits de poids faibles (0-1) correspondent à l'état du controlleur LCD. Le bit 2 est en permanence mis à jour et vérifie si les flags LCY et LY sont égaux.
+
+SERIAL est utile pour les **échanges en serial** (protocole de communication)  entre deux Game Boy. TIMER est utile pour se **déclencher** à un intervalle de temps précis. HiToLo permet d'interrompre le process lorsque le joueur **appuie sur une touche**. Cela permet de rendre le jeu plus réactif face à l'action d'un utilisateur.
 
 Ci dessous une timeline représentant le fonctionnement des interruptions : 
 
