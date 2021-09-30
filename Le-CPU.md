@@ -50,7 +50,7 @@ Le processeur n'a qu'un seul coeur, les **interruptions de process** ont donc é
 <img src="https://miro.medium.com/max/2316/1*zpUjUWsHzX8OdUNSzxKRZg.png" width="300">
 
 
-
+Le flag IME permet d'activer ou désactiver les interruptions. Il n'est modifiable que via certaines instructions du CPU.
 
 La Game Boy a 5 types d'interuptions : 
 
