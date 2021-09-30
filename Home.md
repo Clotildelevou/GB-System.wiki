@@ -23,7 +23,6 @@ Welcome to the gameboy-emulator wiki!
 
 ```
 TODO
-- Améliorer section interrupts
 - Compléter la section affichage
 - Compléter section joypad et APU
 ```
