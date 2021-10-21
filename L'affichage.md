@@ -22,7 +22,27 @@ L'affichage est géré sous forme de couches appelées **layers**. On en retrouv
 
 # Les palettes
 
-Les palettes sont des arrays de couleur. Elles ont un rôle dans les effet rapides sur l'écran.
+Les palettes ont un rôle dans les effet rapides sur l'écran mais aussi dans la couleur des tiles. Elles sont, dans le cas de la GameBoy classique, représentées par deux registres dans la mémoire.
+
+Le registre en 0xFF47 long d'un seul octet appelé **BGP** va s'occuper de stocker les nuances de couleurs (ici de gris) aux tiles de type **window** ou **background**. 
+
+| Bits de poids | Couleur pour l'index |
+|---------------|----------------------|
+| 7-6           | 3                    |
+| 5-4           | 2                    |
+| 3-2           | 1                    |
+| 1-0           | 0                    |
+
+Ces index seront ensuite réutilisés dans l'encodage des tiles (système de 2BPP) et le LCD controlleur va utiliser les valeurs encodées dans la palette lors de l'affichage des pixels.
+
+| Index   | Couleurs   |
+|---------|------------|
+| 0       | Transparent|
+| 1       | Gris clair |
+| 2       | Gris foncé |
+| 3       | Noir       |
+
+Un second registre en 0xFF48 long d'un octet également appelé **OPB0** a un rôle similaire à BGP mais cette palette est utilisée pour les **sprites**. Le seule différence réside dans le fait que la couleur encodée dans l'index 0 est inorée car elle correspond à l'état transparent des objets.
 
 # La VRAM
 
