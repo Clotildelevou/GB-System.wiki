@@ -13,7 +13,7 @@ Ainsi on retrouve comme composants principaux :
 - De la **mémoire volatile** (RAM)
 - **Un écran LCD** (160x144px)
 - De la **mémoire vidéo** (VRAM)
-- Un **controlleur LCD** (GPU)
+- Un **controlleur LCD** (GPU) intégré au CPU
 - Des **entrées et sorties** (I/O)
 - Un **générateur de son** (APU)
 
