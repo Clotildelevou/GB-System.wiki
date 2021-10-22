@@ -1,5 +1,36 @@
 # Le système de tiles
-Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire et accélérer le processus, nintendo a prévu un système de **briques**. Le principe est simple : l'affichage de l'écran LCD de la Game Boy est en 2D et est construit grâce aux tiles. Les tiles sont des blocs de 8*8 pixels réprésentées grâce au système de bitmap). Le tiles sont stockées sous forme de **tiles-block** de pièces **uniques** *(cf tilebloc ci-dessous)*.
+Lorsque qu'un jeu veut afficher quelque chose à l'écran, les données doivent être chargées depuis la cartouche de jeu. Afin d'économiser un maximum de mémoire et accélérer le processus, nintendo a prévu un système de **tiles**. Le principe est simple : l'affichage de l'écran LCD de la Game Boy est en 2D et est construit grâce aux tiles. Les tiles sont des blocs de 8*8 pixels réprésentées grâce au système de bitmap).
+
+## Encodage des tiles
+
+Le format utilisé par Nintendo s'appelle le **2BPP**, 2 bits per pixel. Cela fait 64 pixels au total cad 128 bits (16 bytes) pour encoder une tile. Comme seulement 2 bits sont utilisés pour représenter l'index de la couleur représentée, on a au total la possibilité d'utiliser 4 couleurs diférentes. Comme nous avons une matrice de 8x8 pixels correspondant à 16 bytes, il nous faut 2 bytes pour représenter une ligne.
+
+Pour représenter chaque pixel, il faut **combiner** les 2 bits de poids correspondant des 2 premiers bytes. En plus clair, dans le cas d'une ligne représentée par $7C 00, $7C donne en binaire 01111100 et $00 00000000. Si nous voulons connaitre la couleur du pixel le plus a gauche, nous prenons les bits de poids 7 de nos deux bytes (**0**1111100 et **0**0000000) et nous les combinons : en premier celui de $7C puis celui de $00. Ce qui donne 00. La couleur encodée aura donc pour index 0 dans la [palette](https://github.com/Clotildelevou/gameboy-emulator/wiki/L'affichage#les-palettes). Ci dessous un exemple (tiré de PanDocs). Afin de le lire correctement, une ligne représentée par des index (.33333.. par exemple) sera représentée par deux lignes de binaires. Il faut superposer les lignes pour représenter l'encodage.
+
+```
+  Tile:                                     Image:
+
+  .33333..                     .33333.. -> 01111100 -> $7C
+  22...22.                                 01111100 -> $7C
+  11...11.                     22...22. -> 00000000 -> $00
+  2222222. <-- digits                      11000110 -> $C6
+  33...33.     represent       11...11. -> 11000110 -> $C6
+  22...22.     color                       00000000 -> $00
+  11...11.     index           2222222. -> 00000000 -> $00
+  ........                                 11111110 -> $FE
+                               33...33. -> 11000110 -> $C6
+                                           11000110 -> $C6
+                               22...22. -> 00000000 -> $00
+                                           11000110 -> $C6
+                               11...11. -> 11000110 -> $C6
+                                           00000000 -> $00
+                               ........ -> 00000000 -> $00
+                                           00000000 -> $00
+
+```
+
+## Utilité des tiles
+Le tiles sont stockées sous forme de **tiles-block** de pièces **uniques** *(cf tilebloc ci-dessous)*.
 
 
 <img src="https://flozz.github.io/img2gb/_images/tileset.png" width="150">
