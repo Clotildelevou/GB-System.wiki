@@ -4,10 +4,10 @@ Chaque pan de mémoire physique (RAM) correspond à un espace d'adressage préci
 | Usage                     | Start   | End    | Description                                     |
 |---------------------------|---------|--------|-------------------------------------------------|
 | 16kB ROM bank #0          | 0x0000  | 0x3FFF | Fourni par la cartouche, zone fixe              |
-| 16kB Switchable ROM bank  | 0x4000  | 0x7FFF | Fourni par la cartouche, zone [switchable](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#memory-bank-controller)                                                    |
+| 16kB Switchable ROM bank  | 0x4000  | 0x7FFF | Fourni par la cartouche, zone [switchable](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire#memory-bank-controller)                                            |
 | 8kB Video RAM             | 0x8000  | 0x9FFF | Mémoire vidéo                                   |
 | 8kB Switchable RAM bank   | 0xA000  | 0xBFFF | Fourni dans la cartouche de jeu                 |
-| 8kB Internal Work RAM     | 0xC000  | 0xCFFF | Stack                                           |
+| 8kB Internal Work RAM     | 0xC000  | 0xCFFF | Mémoire à usage général                         |
 | Echo of 8kB Internal RAM  | 0xE000  | 0xFDFF | [Mirroir de la RAM](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire/_edit#mirroir-de-la-ram)                                                                        |
 | Object Attribute Memory   | 0xFE00  | 0xFE9F | [Espace mémoire réservé aux Sprites](https://github.com/Clotildelevou/gameboy-emulator/wiki/La-m%C3%A9moire/_edit#espace-r%C3%A9serv%C3%A9-aux-sprites)                                |
 | Empty space               | 0xFEA0  | 0xFEFF | Zone interdite d'utilisation                    |
